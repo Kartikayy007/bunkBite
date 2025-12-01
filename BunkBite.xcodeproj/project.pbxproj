@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0F203D135843B717D9506EDB /* Pods_BunkBite.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC5D3A03BF5CF5942C09DED4 /* Pods_BunkBite.framework */; };
 		639395B52EBCA17E00A70F09 /* PopupView in Frameworks */ = {isa = PBXBuildFile; productRef = 639395B42EBCA17E00A70F09 /* PopupView */; };
 		63A1C9DA2EBCAB4100DB1141 /* Urbanist-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 63A1C9D52EBCAB4100DB1141 /* Urbanist-Light.ttf */; };
 		63A1C9DB2EBCAB4100DB1141 /* Urbanist-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 63A1C9D92EBCAB4100DB1141 /* Urbanist-Thin.ttf */; };
@@ -18,8 +17,6 @@
 		63A1C9E02EBCAB4100DB1141 /* Urbanist-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 63A1C9D32EBCAB4100DB1141 /* Urbanist-Black.ttf */; };
 		63CA39CF2EBDA8A100BA14DC /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 63CA39CE2EBDA8A100BA14DC /* ConfettiSwiftUI */; };
 		63CA39D22EBDA8D700BA14DC /* Shimmer in Frameworks */ = {isa = PBXBuildFile; productRef = 63CA39D12EBDA8D700BA14DC /* Shimmer */; };
-		7741F97A98FD77848B03A071 /* Pods_BunkBite_BunkBiteUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C60DB521007097E70925C17D /* Pods_BunkBite_BunkBiteUITests.framework */; };
-		A5E0E8A5419739B7AFB830DE /* Pods_BunkBiteTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F423CCBC0FFEE8B591DCF5D /* Pods_BunkBiteTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,9 +37,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		3B6601629447871CBE15B808 /* Pods-BunkBite-BunkBiteUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteUITests.debug.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		4C7AB19D281E2047FCCCF5D4 /* Pods-BunkBiteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBiteTests.release.xcconfig"; path = "Target Support Files/Pods-BunkBiteTests/Pods-BunkBiteTests.release.xcconfig"; sourceTree = "<group>"; };
-		5F423CCBC0FFEE8B591DCF5D /* Pods_BunkBiteTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BunkBiteTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		029D3BE8FA350A16D6C6142B /* Pods-BunkBite-BunkBiteUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteUITests.debug.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		111EA4EE80A0F67D49C0182B /* Pods-BunkBite-BunkBiteUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteUITests.release.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests.release.xcconfig"; sourceTree = "<group>"; };
+		145CD7AAEE5F90F5F0233DCE /* Pods-BunkBiteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBiteTests.release.xcconfig"; path = "Target Support Files/Pods-BunkBiteTests/Pods-BunkBiteTests.release.xcconfig"; sourceTree = "<group>"; };
+		45D881B0C0101887A4BCD5AC /* Pods-BunkBiteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBiteTests.debug.xcconfig"; path = "Target Support Files/Pods-BunkBiteTests/Pods-BunkBiteTests.debug.xcconfig"; sourceTree = "<group>"; };
 		63A1C9D32EBCAB4100DB1141 /* Urbanist-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Black.ttf"; sourceTree = "<group>"; };
 		63A1C9D42EBCAB4100DB1141 /* Urbanist-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Bold.ttf"; sourceTree = "<group>"; };
 		63A1C9D52EBCAB4100DB1141 /* Urbanist-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Urbanist-Light.ttf"; sourceTree = "<group>"; };
@@ -53,14 +51,8 @@
 		63B2D6F52EBC558200D6B594 /* BunkBite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BunkBite.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63B2D7022EBC558500D6B594 /* BunkBiteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BunkBiteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		63B2D70C2EBC558500D6B594 /* BunkBiteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BunkBiteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9DC0C0E3B2972A7EA03E5F25 /* Pods-BunkBite.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite.release.xcconfig"; path = "Target Support Files/Pods-BunkBite/Pods-BunkBite.release.xcconfig"; sourceTree = "<group>"; };
-		A92C07AC138F574EA4A38F0D /* Pods-BunkBite-BunkBiteUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteUITests.release.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests.release.xcconfig"; sourceTree = "<group>"; };
-		B7AC5C4709C2B7CEB177485C /* Pods-BunkBite-BunkBiteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteTests.debug.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteTests/Pods-BunkBite-BunkBiteTests.debug.xcconfig"; sourceTree = "<group>"; };
-		BAB4144217CA1EFF7E603677 /* Pods-BunkBite-BunkBiteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite-BunkBiteTests.release.xcconfig"; path = "Target Support Files/Pods-BunkBite-BunkBiteTests/Pods-BunkBite-BunkBiteTests.release.xcconfig"; sourceTree = "<group>"; };
-		C60DB521007097E70925C17D /* Pods_BunkBite_BunkBiteUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BunkBite_BunkBiteUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		DFD2339DD84CD109AD268DA3 /* Pods-BunkBite.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite.debug.xcconfig"; path = "Target Support Files/Pods-BunkBite/Pods-BunkBite.debug.xcconfig"; sourceTree = "<group>"; };
-		E205EE7E0E603F3D7F0D7D70 /* Pods-BunkBiteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBiteTests.debug.xcconfig"; path = "Target Support Files/Pods-BunkBiteTests/Pods-BunkBiteTests.debug.xcconfig"; sourceTree = "<group>"; };
-		EC5D3A03BF5CF5942C09DED4 /* Pods_BunkBite.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BunkBite.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8E87F29940F4775DD5E7059 /* Pods-BunkBite.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite.release.xcconfig"; path = "Target Support Files/Pods-BunkBite/Pods-BunkBite.release.xcconfig"; sourceTree = "<group>"; };
+		F99EBE3B1E602B52E8CB74E4 /* Pods-BunkBite.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BunkBite.debug.xcconfig"; path = "Target Support Files/Pods-BunkBite/Pods-BunkBite.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -84,11 +76,15 @@
 		};
 		63B2D7052EBC558500D6B594 /* BunkBiteTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = BunkBiteTests;
 			sourceTree = "<group>";
 		};
 		63B2D70F2EBC558500D6B594 /* BunkBiteUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = BunkBiteUITests;
 			sourceTree = "<group>";
 		};
@@ -102,7 +98,6 @@
 				63CA39D22EBDA8D700BA14DC /* Shimmer in Frameworks */,
 				63CA39CF2EBDA8A100BA14DC /* ConfettiSwiftUI in Frameworks */,
 				639395B52EBCA17E00A70F09 /* PopupView in Frameworks */,
-				0F203D135843B717D9506EDB /* Pods_BunkBite.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,7 +105,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A5E0E8A5419739B7AFB830DE /* Pods_BunkBiteTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,34 +112,21 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7741F97A98FD77848B03A071 /* Pods_BunkBite_BunkBiteUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		03011BB77153764EA6322B70 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				EC5D3A03BF5CF5942C09DED4 /* Pods_BunkBite.framework */,
-				C60DB521007097E70925C17D /* Pods_BunkBite_BunkBiteUITests.framework */,
-				5F423CCBC0FFEE8B591DCF5D /* Pods_BunkBiteTests.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		516F5E9C226F2FEE59C7CE50 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				DFD2339DD84CD109AD268DA3 /* Pods-BunkBite.debug.xcconfig */,
-				9DC0C0E3B2972A7EA03E5F25 /* Pods-BunkBite.release.xcconfig */,
-				3B6601629447871CBE15B808 /* Pods-BunkBite-BunkBiteUITests.debug.xcconfig */,
-				A92C07AC138F574EA4A38F0D /* Pods-BunkBite-BunkBiteUITests.release.xcconfig */,
-				E205EE7E0E603F3D7F0D7D70 /* Pods-BunkBiteTests.debug.xcconfig */,
-				4C7AB19D281E2047FCCCF5D4 /* Pods-BunkBiteTests.release.xcconfig */,
-				B7AC5C4709C2B7CEB177485C /* Pods-BunkBite-BunkBiteTests.debug.xcconfig */,
-				BAB4144217CA1EFF7E603677 /* Pods-BunkBite-BunkBiteTests.release.xcconfig */,
+				F99EBE3B1E602B52E8CB74E4 /* Pods-BunkBite.debug.xcconfig */,
+				A8E87F29940F4775DD5E7059 /* Pods-BunkBite.release.xcconfig */,
+				029D3BE8FA350A16D6C6142B /* Pods-BunkBite-BunkBiteUITests.debug.xcconfig */,
+				111EA4EE80A0F67D49C0182B /* Pods-BunkBite-BunkBiteUITests.release.xcconfig */,
+				45D881B0C0101887A4BCD5AC /* Pods-BunkBiteTests.debug.xcconfig */,
+				145CD7AAEE5F90F5F0233DCE /* Pods-BunkBiteTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -173,7 +154,7 @@
 				63B2D70F2EBC558500D6B594 /* BunkBiteUITests */,
 				63B2D6F62EBC558200D6B594 /* Products */,
 				516F5E9C226F2FEE59C7CE50 /* Pods */,
-				03011BB77153764EA6322B70 /* Frameworks */,
+				A105DC9E1FFF4F02D86F3070 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -187,6 +168,13 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		A105DC9E1FFF4F02D86F3070 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -194,11 +182,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63B2D7162EBC558500D6B594 /* Build configuration list for PBXNativeTarget "BunkBite" */;
 			buildPhases = (
-				7B0A34DDC8DDEB2D92372D8E /* [CP] Check Pods Manifest.lock */,
 				63B2D6F12EBC558200D6B594 /* Sources */,
 				63B2D6F22EBC558200D6B594 /* Frameworks */,
 				63B2D6F32EBC558200D6B594 /* Resources */,
-				42E9E77D2F37A96C35776D5E /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -221,7 +207,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63B2D7192EBC558500D6B594 /* Build configuration list for PBXNativeTarget "BunkBiteTests" */;
 			buildPhases = (
-				6FBE5CEF38DE83C5D3707EC0 /* [CP] Check Pods Manifest.lock */,
 				63B2D6FE2EBC558500D6B594 /* Sources */,
 				63B2D6FF2EBC558500D6B594 /* Frameworks */,
 				63B2D7002EBC558500D6B594 /* Resources */,
@@ -243,11 +228,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63B2D71C2EBC558500D6B594 /* Build configuration list for PBXNativeTarget "BunkBiteUITests" */;
 			buildPhases = (
-				842E99276D72A410E6B815D7 /* [CP] Check Pods Manifest.lock */,
 				63B2D7082EBC558500D6B594 /* Sources */,
 				63B2D7092EBC558500D6B594 /* Frameworks */,
 				63B2D70A2EBC558500D6B594 /* Resources */,
-				91AA034C2C33E2A0C4737089 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -342,116 +325,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		42E9E77D2F37A96C35776D5E /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BunkBite/Pods-BunkBite-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BunkBite/Pods-BunkBite-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BunkBite/Pods-BunkBite-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		6FBE5CEF38DE83C5D3707EC0 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BunkBiteTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		7B0A34DDC8DDEB2D92372D8E /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BunkBite-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		842E99276D72A410E6B815D7 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-BunkBite-BunkBiteUITests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		91AA034C2C33E2A0C4737089 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BunkBite-BunkBiteUITests/Pods-BunkBite-BunkBiteUITests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		63B2D6F12EBC558200D6B594 /* Sources */ = {
@@ -614,7 +487,6 @@
 		};
 		63B2D7172EBC558500D6B594 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = DFD2339DD84CD109AD268DA3 /* Pods-BunkBite.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -651,7 +523,6 @@
 		};
 		63B2D7182EBC558500D6B594 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9DC0C0E3B2972A7EA03E5F25 /* Pods-BunkBite.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -688,7 +559,6 @@
 		};
 		63B2D71A2EBC558500D6B594 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E205EE7E0E603F3D7F0D7D70 /* Pods-BunkBiteTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -711,7 +581,6 @@
 		};
 		63B2D71B2EBC558500D6B594 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4C7AB19D281E2047FCCCF5D4 /* Pods-BunkBiteTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -734,7 +603,6 @@
 		};
 		63B2D71D2EBC558500D6B594 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B6601629447871CBE15B808 /* Pods-BunkBite-BunkBiteUITests.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -755,7 +623,6 @@
 		};
 		63B2D71E2EBC558500D6B594 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A92C07AC138F574EA4A38F0D /* Pods-BunkBite-BunkBiteUITests.release.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
