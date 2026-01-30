@@ -42,7 +42,6 @@ class OwnerOrdersViewModel: ObservableObject {
         do {
             let updatedOrder = try await apiService.updateOrderStatus(orderId: orderId, status: newStatus, token: token)
             
-            // Update the order in the list
             if let index = orders.firstIndex(where: { $0.id == orderId }) {
                 orders[index] = updatedOrder
             }
@@ -61,7 +60,6 @@ class OwnerOrdersViewModel: ObservableObject {
         await fetchOrders(canteenId: canteenId, status: selectedStatus, token: token)
     }
     
-    // Filter orders by status locally
     var pendingOrders: [Order] {
         orders.filter { $0.status == .pending }
     }

@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct HomeView: View {
@@ -10,12 +9,10 @@ struct HomeView: View {
     @Binding var showLoginSheet: Bool
     @Binding var showCanteenSelector: Bool
     
-    // Local State
     @State private var searchText = ""
     @State private var selectedCategory: String? = nil
     @State private var isSearchOpen = false
     
-    // Animated placeholder state
     @State private var currentFoodIndex = 0
     @State private var currentText = ""
     @State private var isDeleting = false
@@ -24,7 +21,6 @@ struct HomeView: View {
     
     @State private var menuLoadingTask: Task<Void, Never>? = nil
     
-    // Computed Properties for Logic
     var categories: [String] {
         let allCategories = menuViewModel.menuItems.compactMap { item -> String? in
             if item.name.localizedCaseInsensitiveContains("samosa") ||
@@ -33,18 +29,16 @@ struct HomeView: View {
             } else if item.name.localizedCaseInsensitiveContains("rice") ||
                       item.name.localizedCaseInsensitiveContains("dal") ||
                       item.name.localizedCaseInsensitiveContains("chawal") {
-                return "Meals" // Changed to Matches Design "Meals"
+                return "Meals"
             } else if item.name.localizedCaseInsensitiveContains("tea") ||
                       item.name.localizedCaseInsensitiveContains("coffee") ||
                       item.name.localizedCaseInsensitiveContains("chai") ||
                       item.name.localizedCaseInsensitiveContains("shake") {
-                return "Drinks" // Changed to Matches Design "Drinks"
+                return "Drinks"
             }
             return "Other"
         }
         var cats = Array(Set(allCategories)).sorted()
-        // Ensure strictly Meals, Snacks, Drinks appear if items exist, or force them if desired by design
-        // For now adhering to dynamic but mapping to design names
         return cats
     }
     
@@ -68,12 +62,10 @@ struct HomeView: View {
     var filteredItems: [MenuItem] {
         var items = menuViewModel.menuItems
         
-        // Filter by Category
         if let category = selectedCategory {
             items = items.filter { getCategory(for: $0) == category }
         }
         
-        // Filter by Search
         if !searchText.isEmpty {
             items = items.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
         }
@@ -81,25 +73,20 @@ struct HomeView: View {
         return items
     }
 
-    // Namespace for matched geometry animations if needed, or simple transitions
     @Namespace private var animation
     
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-            Color.white.ignoresSafeArea() // Clean white background
+            Color.white.ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Main Scroll Content
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
                         
-                        // Header Section
                         VStack(spacing: 24) {
                             if let canteen = canteenViewModel.selectedCanteen {
-                                // Header with canteen selector, cart, and bell
                                 HStack {
-                                    // Native iOS Picker for Canteen Selection
                                     HStack(spacing: 8) {
                                         Image(systemName: "mappin.and.ellipse")
                                             .font(.system(size: 20))
@@ -121,7 +108,6 @@ struct HomeView: View {
                                     
                                     Spacer()
                                     
-                                    // Cart Icon
                                     NavigationLink(destination: CartView(cart: cart, authViewModel: authViewModel, selectedTab: .constant(.menu))) {
                                         ZStack(alignment: .topTrailing) {
                                             Image(systemName: "cart")
@@ -141,19 +127,17 @@ struct HomeView: View {
                                     }
                                 }
                                 
-                                // Hero Text
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("Hungry?")
-                                        .font(.custom("Urbanist-Bold", size: 32)) // Extra Bold / Large
+                                        .font(.custom("Urbanist-Bold", size: 32))
                                         .foregroundStyle(Color(hex: "0D1317"))
                                     
                                     Text("Order & Eat.")
-                                        .font(.custom("Urbanist-Medium", size: 28)) // Slightly Lighter
+                                        .font(.custom("Urbanist-Medium", size: 28))
                                         .foregroundStyle(Color.gray)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 
-                                // Search Button (Simple Rounded)
                                 if !isSearchOpen {
                                     Button {
                                         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
@@ -183,7 +167,6 @@ struct HomeView: View {
                                     .transition(.move(edge: .top).combined(with: .opacity))
                                 }
                                 
-                                // Closed Status Banner (if needed)
                                 let (isOpen, statusMessage) = canteen.isAcceptingOrders
                                 if !isOpen {
                                     HStack {
@@ -199,7 +182,6 @@ struct HomeView: View {
                                     .cornerRadius(12)
                                 }
                             } else {
-                                // When no canteen selected, show picker with Select Canteen placeholder
                                 VStack(alignment: .leading, spacing: 20) {
                                     HStack(spacing: 8) {
                                         Image(systemName: "mappin.circle.fill")
@@ -225,7 +207,6 @@ struct HomeView: View {
                                         }
                                     }
                                     
-                                    // Greeter
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text("Hungry?")
                                             .font(.custom("Urbanist-Bold", size: 34))
@@ -239,10 +220,8 @@ struct HomeView: View {
                             }
                         }
                         
-                        // Categories (Modern Horizontal Scroll with 'All')
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 12) {
-                                // 'All' Category (Custom Logic)
                                 Button {
                                     withAnimation { selectedCategory = nil }
                                 } label: {
@@ -283,7 +262,6 @@ struct HomeView: View {
                             .padding(.horizontal, -20)
                             .padding(.top, 4)
                         
-                        // Food Grid
                         if menuViewModel.isLoading {
                             VStack(spacing: 20) {
                                 ProgressView()
@@ -315,7 +293,6 @@ struct HomeView: View {
                                         showLoginSheet: $showLoginSheet
                                     )
                                     .transition(.scale.combined(with: .opacity))
-                                    // Staggered appear animation idea (commented out to avoid complex state, relying on standard transition)
                                 }
                             }
                             .animation(.spring(response: 0.4, dampingFraction: 0.8), value: filteredItems)
@@ -323,10 +300,9 @@ struct HomeView: View {
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 20)
-                    .padding(.bottom, 100) // Space for floating bar
+                    .padding(.bottom, 100)
                 }
                 .refreshable {
-                    // Fetch canteens and menu on pull-to-refresh
                     await canteenViewModel.fetchAllCanteens()
                     if let canteenId = canteenViewModel.selectedCanteen?.id {
                         await menuViewModel.fetchMenu(canteenId: canteenId)
@@ -334,10 +310,8 @@ struct HomeView: View {
                 }
             }
             
-            // Search Overlay
             ZStack {
                 if isSearchOpen {
-                    // Dimmer
                     Color.black.opacity(0.4)
                         .ignoresSafeArea()
                         .onTapGesture {
@@ -347,7 +321,6 @@ struct HomeView: View {
                         }
                         .transition(.opacity)
                     
-                    // Sheet Content
                     VStack(spacing: 0) {
                         SearchSheetView(
                             searchText: $searchText,
@@ -357,7 +330,7 @@ struct HomeView: View {
                             authViewModel: authViewModel,
                             showLoginSheet: $showLoginSheet
                         )
-                        .frame(maxHeight: searchText.isEmpty ? 350 : .infinity) // Small when empty, full when typing
+                        .frame(maxHeight: searchText.isEmpty ? 350 : .infinity)
                         .background(Color.white)
                         .clipShape(RoundedCorner(radius: 30, corners: [.bottomLeft, .bottomRight]))
                         .overlay(
@@ -378,7 +351,6 @@ struct HomeView: View {
             }
         }
         .onAppear {
-            // Start typing animation
             startTypingAnimation()
         }
         .onChange(of: canteenViewModel.selectedCanteen) { _, newCanteen in
@@ -388,17 +360,14 @@ struct HomeView: View {
              }
         }
         .task {
-            // Fetch canteens only if empty (first time)
             if canteenViewModel.canteens.isEmpty {
                 await canteenViewModel.fetchAllCanteens()
             }
             
-            // Always ensure a canteen is selected (even if canteens were already loaded)
             if canteenViewModel.selectedCanteen == nil, let firstCanteen = canteenViewModel.canteens.first {
                 canteenViewModel.selectedCanteen = firstCanteen
             }
             
-            // Fetch menu only if we have a canteen and menu is empty
             if let canteen = canteenViewModel.selectedCanteen, menuViewModel.menuItems.isEmpty {
                 await menuViewModel.fetchMenu(canteenId: canteen.id)
             }
@@ -407,18 +376,15 @@ struct HomeView: View {
         }
     }
     
-    // MARK: - Typing Animation
     private func startTypingAnimation() {
         Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { timer in
             let targetWord = foodItems[currentFoodIndex]
             
             if !isDeleting {
-                // Typing
                 if currentText.count < targetWord.count {
                     let index = targetWord.index(targetWord.startIndex, offsetBy: currentText.count)
                     currentText.append(targetWord[index])
                 } else {
-                    // Pause before deleting
                     timer.invalidate()
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                         isDeleting = true
@@ -426,11 +392,9 @@ struct HomeView: View {
                     }
                 }
             } else {
-                // Deleting
                 if currentText.count > 0 {
                     currentText.removeLast()
                 } else {
-                    // Move to next word
                     timer.invalidate()
                     isDeleting = false
                     currentFoodIndex = (currentFoodIndex + 1) % foodItems.count
@@ -443,7 +407,6 @@ struct HomeView: View {
     }
 }
 
-// Button Style Helper
 struct ScaleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

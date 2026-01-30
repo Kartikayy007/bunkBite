@@ -28,7 +28,6 @@ struct UserMenuView: View {
 
     var categories: [String] {
         let allCategories = menuViewModel.menuItems.compactMap { item -> String? in
-            // Extract category from item name or use a simple classification
             if item.name.localizedCaseInsensitiveContains("samosa") ||
                item.name.localizedCaseInsensitiveContains("pakora") {
                 return "Snacks"
@@ -65,12 +64,10 @@ struct UserMenuView: View {
     var filteredItems: [MenuItem] {
         var items = menuViewModel.menuItems
 
-        // Apply category filter
         if let category = selectedCategory {
             items = items.filter { getCategory(for: $0) == category }
         }
 
-        // Apply search filter
         if !searchText.isEmpty {
             items = items.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
         }
@@ -83,7 +80,6 @@ struct UserMenuView: View {
     var body: some View {
         NavigationStack {
             Group {
-                // GUEST ACCESS: Allow menu browsing without authentication
                 if canteenViewModel.selectedCanteen != nil {
                      mainContent
                 } else {
@@ -103,7 +99,6 @@ struct UserMenuView: View {
             }
             .navigationTitle("Menu")
             .toolbar {
-                // Keep toolbar logic same ...
                 if canteenViewModel.selectedCanteen != nil {
                     ToolbarItem(placement: .topBarLeading) {
                         if !authViewModel.isAuthenticated {
@@ -166,7 +161,6 @@ struct UserMenuView: View {
                 let (isOpen, statusMessage) = canteen.isAcceptingOrders
                 
                 if !isOpen {
-                    // CLOSED STATE
                     ScrollView {
                          VStack(spacing: 20) {
                              CanteenHeaderView(canteen: canteen, showCanteenSelector: $showCanteenSelector)
@@ -194,7 +188,6 @@ struct UserMenuView: View {
                         await canteenViewModel.refreshSelectedCanteen()
                     }
                 } else {
-                    // OPEN STATE - Show Normal Menu List
                     MenuListView(
                         canteenViewModel: canteenViewModel,
                         menuViewModel: menuViewModel,
@@ -205,7 +198,7 @@ struct UserMenuView: View {
                         selectedCategory: $selectedCategory,
                         categories: categories,
                         filteredItems: filteredItems,
-                        isReadOnly: false // Interactive
+                        isReadOnly: false
                     )
                 }
             }
@@ -218,7 +211,6 @@ struct UserMenuView: View {
             Spacer()
 
             VStack(spacing: 32) {
-                // Icon with animation
                 ZStack {
                     Circle()
                         .fill(Constants.primaryColor.opacity(0.1))
@@ -231,7 +223,6 @@ struct UserMenuView: View {
                         .rotationEffect(.degrees(isAnimating ? 0 : -90))
                 }
 
-                // Message
                 VStack(spacing: 12) {
                     Text("Hungry?")
                         .font(.urbanist(size: 28, weight: .bold))
@@ -244,7 +235,6 @@ struct UserMenuView: View {
                 .opacity(isAnimating ? 1 : 0)
                 .offset(y: isAnimating ? 0 : 20)
 
-                // CTA Button
                 Button {
                     showLoginSheet = true
                 } label: {
@@ -278,7 +268,6 @@ struct UserMenuView: View {
             Spacer()
 
             VStack(spacing: 40) {
-                // Animated Icon
                 ZStack {
                     Circle()
                         .fill(Constants.primaryColor.opacity(0.1))
@@ -302,7 +291,6 @@ struct UserMenuView: View {
                         .scaleEffect(isAnimating ? 1 : 0.5)
                 }
 
-                // Message
                 VStack(spacing: 16) {
                     Text("Welcome to BunkBite!")
                         .font(.urbanist(size: 32, weight: .bold))
@@ -318,7 +306,6 @@ struct UserMenuView: View {
                 .opacity(isAnimating ? 1 : 0)
                 .offset(y: isAnimating ? 0 : 20)
 
-                // Enhanced Select Canteen Button
                 Button {
                     showCanteenSelector = true
                 } label: {
@@ -347,23 +334,6 @@ struct UserMenuView: View {
                 .scaleEffect(isAnimating ? 1 : 0.9)
                 .opacity(isAnimating ? 1 : 0)
 
-                // Guest info badge
-                // if !authViewModel.isAuthenticated {
-                //     HStack(spacing: 8) {
-                //         Image(systemName: "info.circle.fill")
-                //             .font(.system(size: 14))
-                //             .foregroundStyle(Constants.primaryColor)
-
-                //         Text("No login required to browse")
-                //             .font(.urbanist(size: 14, weight: .medium))
-                //             .foregroundStyle(.gray)
-                //     }
-                //     .padding(.horizontal, 16)
-                //     .padding(.vertical, 10)
-                //     .background(Constants.primaryColor.opacity(0.05))
-                //     .cornerRadius(20)
-                //     .opacity(isAnimating ? 1 : 0)
-                // }
             }
             .padding(.horizontal, 40)
 
@@ -379,7 +349,6 @@ struct UserMenuView: View {
     }
 }
 
-// Extracted Menu List for Reusability
 struct MenuListView: View {
     @ObservedObject var canteenViewModel: CanteenViewModel
     @ObservedObject var menuViewModel: MenuViewModel
@@ -394,9 +363,7 @@ struct MenuListView: View {
     
     var body: some View {
         List {
-            // 1. Canteen Selection Header (First Item)
             Section {
-                 // Only show header if not read-only (or show simplified)
                  if !isReadOnly {
                      CanteenHeaderView(canteen: canteenViewModel.selectedCanteen, showCanteenSelector: $showCanteenSelector)
                  }
@@ -405,7 +372,6 @@ struct MenuListView: View {
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
 
-            // Category Filter Chips
             if !categories.isEmpty {
                 Section {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -423,7 +389,6 @@ struct MenuListView: View {
                 .listRowSeparator(.hidden)
             }
             
-            // Menu Items
             if menuViewModel.isLoading {
                 ForEach(0..<6, id: \.self) { _ in ShimmerMenuItemRow() }
             } else if filteredItems.isEmpty {
@@ -438,12 +403,11 @@ struct MenuListView: View {
                 }
             }
         }
-        .listStyle(.plain) // Use plain list style to avoid extra padding
+        .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .background(Constants.backgroundColor)
         .refreshable {
             if let canteenId = canteenViewModel.selectedCanteen?.id {
-                // Run in parallel for better performance
                 await withTaskGroup(of: Void.self) { group in
                     group.addTask { await menuViewModel.fetchMenu(canteenId: canteenId) }
                     group.addTask { await canteenViewModel.refreshSelectedCanteen() }
@@ -453,7 +417,6 @@ struct MenuListView: View {
     }
 }
 
-// Read Only Sheet Wrapper
 struct ReadOnlyMenuSheet: View {
     @ObservedObject var canteenViewModel: CanteenViewModel
     @ObservedObject var menuViewModel: MenuViewModel
@@ -495,17 +458,15 @@ struct MenuItemRow: View {
     @ObservedObject var cart: Cart
     @ObservedObject var authViewModel: AuthViewModel
     @Binding var showLoginSheet: Bool
-    var isReadOnly: Bool = false // Add flag
+    var isReadOnly: Bool = false
     
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            // Item image placeholder with glass effect
             RoundedRectangle(cornerRadius: 12)
                 .fill(.ultraThinMaterial)
                 .frame(width: 80, height: 80)
                 .overlay(Image(systemName: "fork.knife").font(.title).foregroundStyle(.secondary))
 
-            // Item details
             VStack(alignment: .leading, spacing: 6) {
                 Text(item.name).font(.urbanist(size: 17, weight: .semibold))
                 Text("₹\(Int(item.price))").font(.urbanist(size: 20, weight: .bold)).foregroundStyle(Constants.primaryColor)
@@ -520,9 +481,7 @@ struct MenuItemRow: View {
 
             Spacer()
 
-            // Hide buttons if read only
             if !isReadOnly && item.availableQuantity > 0 {
-                // Add to cart button
                 if cart.getQuantity(for: item) > 0 {
                     HStack(spacing: 12) {
                         Button {
@@ -543,7 +502,6 @@ struct MenuItemRow: View {
 
                         Button {
                             if authViewModel.isAuthenticated { 
-                                // Check if cart quantity is less than available quantity
                                 if cart.getQuantity(for: item) < item.availableQuantity {
                                     cart.addItem(item) 
                                 }
@@ -573,17 +531,14 @@ struct MenuItemRow: View {
     }
 }
 
-// MARK: - Shimmer Loading Skeleton
 struct ShimmerMenuItemRow: View {
     var body: some View {
         HStack(spacing: 16) {
-            // Placeholder image
             RoundedRectangle(cornerRadius: 12)
                 .fill(Color.gray.opacity(0.3))
                 .frame(width: 70, height: 70)
                 .shimmering()
 
-            // Placeholder text
             VStack(alignment: .leading, spacing: 8) {
                 RoundedRectangle(cornerRadius: 4)
                     .fill(Color.gray.opacity(0.3))
@@ -598,7 +553,6 @@ struct ShimmerMenuItemRow: View {
 
             Spacer()
 
-            // Placeholder button
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color.gray.opacity(0.3))
                 .frame(width: 60, height: 36)
@@ -608,7 +562,6 @@ struct ShimmerMenuItemRow: View {
     }
 }
 
-// MARK: - View Extension
 extension View {
     @ViewBuilder
     func `if`<Transform: View>(_ condition: Bool, transform: (Self) -> Transform) -> some View {

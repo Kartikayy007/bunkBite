@@ -7,7 +7,6 @@
 
 import Foundation
 
-// MARK: - Order Status Enums
 enum OrderStatus: String, Codable {
     case pending = "pending"
     case paid = "paid"
@@ -35,7 +34,6 @@ enum PaymentStatus: String, Codable {
     }
 }
 
-// MARK: - Order Line Item (renamed to avoid conflict)
 struct OrderLineItem: Codable, Identifiable, Hashable {
     let id: String
     let menuItemId: String
@@ -62,7 +60,6 @@ struct OrderLineItem: Codable, Identifiable, Hashable {
     }
 }
 
-// MARK: - Order
 struct Order: Codable, Identifiable {
     let id: String
     let orderId: String
@@ -74,21 +71,23 @@ struct Order: Codable, Identifiable {
     let paymentStatus: PaymentStatus
     let paymentId: String?
     let qrCode: String?
+    let refundId: String?
     let createdAt: String
     let updatedAt: String
     
-    // Populated fields (optional)
     let canteen: Canteen?
-
     
+    var isRefunded: Bool {
+        return refundId != nil
+    }
+
     enum CodingKeys: String, CodingKey {
         case id = "_id"
         case orderId, userId, canteenId, items, totalAmount
-        case status, paymentStatus, paymentId, qrCode
+        case status, paymentStatus, paymentId, qrCode, refundId
         case createdAt, updatedAt, canteen
     }
     
-    // Helper for decoding partial canteen object
     private struct PartialCanteen: Codable {
         let id: String?
         enum CodingKeys: String, CodingKey {
@@ -96,7 +95,6 @@ struct Order: Codable, Identifiable {
         }
     }
     
-    // Helper for decoding partial user object
     private struct PartialUser: Codable {
         let id: String?
         let email: String?
@@ -106,16 +104,12 @@ struct Order: Codable, Identifiable {
         }
     }
     
-    // Custom decoder to handle flexible canteenId and userId fields
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         
         id = try container.decode(String.self, forKey: .id)
         orderId = (try? container.decode(String.self, forKey: .orderId)) ?? "Unknown"
         
-        // Handle userId as:
-        // 1. Partial User object (extract _id)
-        // 2. String ID
         if let partialUser = try? container.decode(PartialUser.self, forKey: .userId) {
             userId = partialUser.id
         } else {
@@ -128,13 +122,10 @@ struct Order: Codable, Identifiable {
         paymentStatus = (try? container.decode(PaymentStatus.self, forKey: .paymentStatus)) ?? .pending
         paymentId = try? container.decode(String.self, forKey: .paymentId)
         qrCode = try? container.decode(String.self, forKey: .qrCode)
+        refundId = try? container.decode(String.self, forKey: .refundId)
         createdAt = (try? container.decode(String.self, forKey: .createdAt)) ?? ""
         updatedAt = (try? container.decode(String.self, forKey: .updatedAt)) ?? ""
         
-        // Handle canteenId as:
-        // 1. Full Canteen object (ideal)
-        // 2. Partial Canteen object (extract _id)
-        // 3. String ID
         if let canteenObj = try? container.decode(Canteen.self, forKey: .canteenId) {
             canteen = canteenObj
             canteenId = canteenObj.id
@@ -147,7 +138,6 @@ struct Order: Codable, Identifiable {
         }
     }
     
-    // Manual encoder
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
@@ -160,12 +150,12 @@ struct Order: Codable, Identifiable {
         try container.encode(paymentStatus, forKey: .paymentStatus)
         try container.encodeIfPresent(paymentId, forKey: .paymentId)
         try container.encodeIfPresent(qrCode, forKey: .qrCode)
+        try container.encodeIfPresent(refundId, forKey: .refundId)
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
     }
 }
 
-// MARK: - Hashable conformance
 extension Order: Hashable {
     static func == (lhs: Order, rhs: Order) -> Bool {
         return lhs.id == rhs.id
@@ -176,7 +166,6 @@ extension Order: Hashable {
     }
 }
 
-// MARK: - API Request/Response Models
 struct CreateOrderRequest: Codable {
     let canteenId: String
     let items: [CreateOrderItem]

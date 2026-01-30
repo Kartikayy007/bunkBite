@@ -11,7 +11,6 @@ struct OwnerCanteenSettingsView: View {
     @State private var showSaveAlert = false
     @State private var saveMessage = ""
     
-    // Time formatter
     private let timeFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
@@ -22,7 +21,6 @@ struct OwnerCanteenSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // Section 1: Manual Control
                 Section(header: Text("Live Status")) {
                     HStack {
                         Image(systemName: isOpen ? "lock.open.fill" : "lock.fill")
@@ -40,7 +38,6 @@ struct OwnerCanteenSettingsView: View {
                             }
                         }
                         .onChange(of: isOpen) { oldValue, newValue in
-                            // Auto-save toggle status
                             updateStatus(isOpen: newValue)
                         }
                         
@@ -52,8 +49,6 @@ struct OwnerCanteenSettingsView: View {
                     .padding(.vertical, 4)
                 }
                 
-                
-                // Section 2: Operating Hours
                 Section(header: Text("Operating Hours")) {
                     DatePicker("Opening Time", selection: $openingTime, displayedComponents: .hourAndMinute)
                     DatePicker("Closing Time", selection: $closingTime, displayedComponents: .hourAndMinute)
@@ -79,7 +74,6 @@ struct OwnerCanteenSettingsView: View {
             .navigationTitle("Canteen Settings")
             .onAppear {
                 loadCurrentSettings()
-                // Fetch fresh data from API
                 if let token = authViewModel.authToken {
                     Task {
                         await canteenViewModel.fetchSelectedCanteenDetails(token: token)
@@ -120,20 +114,16 @@ struct OwnerCanteenSettingsView: View {
         
         Task {
             do {
-                // Call API and capture the updated canteen object
                 let updatedCanteen = try await APIService.shared.toggleCanteenStatus(canteenId: canteenId, token: token)
                 
-                // CRITICAL: Update the ViewModel so other views (like the Banner) react immediately
                 await MainActor.run {
                     canteenViewModel.selectedCanteen = updatedCanteen
                     
-                    // Haptic feedback
                     let generator = UINotificationFeedbackGenerator()
                     generator.notificationOccurred(isOpen ? .success : .warning)
                 }
             } catch {
                 await MainActor.run {
-                    // Revert toggle on failure
                     self.isOpen = !isOpen
                     saveMessage = "Failed to update status: \(error.localizedDescription)"
                     showSaveAlert = true
@@ -154,7 +144,6 @@ struct OwnerCanteenSettingsView: View {
         let data: [String: Any] = [
             "openingTime": openStr,
             "closingTime": closeStr
-            // Do NOT send isOpen here, as it might conflict with the toggle
         ]
         
         Task {

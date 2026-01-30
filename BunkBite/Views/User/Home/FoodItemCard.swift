@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct FoodItemCard: View {
@@ -9,7 +8,6 @@ struct FoodItemCard: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Image Area
             ZStack {
                 if item.availableQuantity > 0 {
                     Image(systemName: "fork.knife")
@@ -23,7 +21,6 @@ struct FoodItemCard: View {
                         .frame(minWidth: 0, maxWidth: .infinity)
                         .clipped()
                 } else {
-                    // Out of stock overlay
                     ZStack {
                         Color.black
                         Text("Unavailable")
@@ -36,15 +33,12 @@ struct FoodItemCard: View {
             .background(Color.gray.opacity(0.1))
             .clipped()
             
-            // Content
             VStack(alignment: .leading, spacing: 8) {
-                // Name
                 Text(item.name)
                     .font(.custom("Urbanist-Bold", size: 16))
                     .foregroundStyle(.black)
                     .lineLimit(1)
                 
-                // Price and Quantity Left
                 HStack {
                     Text("₹\(Int(item.price))")
                         .font(.custom("Urbanist-Bold", size: 16))
@@ -55,7 +49,7 @@ struct FoodItemCard: View {
                     if item.availableQuantity > 0 {
                         Text("\(item.availableQuantity) left")
                             .font(.custom("Urbanist-Medium", size: 12))
-                            .foregroundStyle(.gray) // Or subtle green
+                            .foregroundStyle(.gray)
                     } else {
                         Text("Sold Out")
                             .font(.custom("Urbanist-Bold", size: 10))
@@ -63,7 +57,6 @@ struct FoodItemCard: View {
                     }
                 }
                 
-                // Add Button (Full Width Dark)
                 if cart.getQuantity(for: item) > 0 {
                     HStack(spacing: 0) {
                         Button {
@@ -107,7 +100,7 @@ struct FoodItemCard: View {
                     } label: {
                         ZStack {
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(Color(hex: "0D1317")) // Dark / Black
+                                .fill(Color(hex: "0D1317"))
                                 .frame(height: 40)
                                 .overlay(
                                     Group {
@@ -139,5 +132,3 @@ struct FoodItemCard: View {
         )
     }
 }
-
-

@@ -21,14 +21,12 @@ struct MyOrdersView: View {
     @State private var showCart = false
     @State private var showLoginSheet = false
     
-    // Payment-related state
     @State private var showPaymentGateway = false
     @State private var paymentData: RazorpayPaymentInitiation?
     @State private var processingOrderId: String?
     @State private var isProcessing = false
     
     var filteredOrders: [Order] {
-        // Show all orders
         let relevantOrders = orderViewModel.orders
         
         if let filter = selectedFilter {
@@ -39,12 +37,10 @@ struct MyOrdersView: View {
     
     var body: some View {
         ZStack {
-            // Background
             Color.white
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 16) {
                         Text("My Orders")
@@ -64,7 +60,6 @@ struct MyOrdersView: View {
                 }
                 .background(Color.white)
                 
-                // Orders List
                 if orderViewModel.isLoading && orderViewModel.orders.isEmpty {
                     Spacer()
                     ProgressView()
@@ -94,9 +89,9 @@ struct MyOrdersView: View {
                             }
                         }
                         .padding(20)
+                        .padding(.bottom, 80)
                     }
                     .refreshable {
-                        // Use detached task to prevent cancellation
                         await Task.detached { @MainActor in
                             guard let token = authViewModel.authToken else { return }
                             await orderViewModel.fetchMyOrders(token: token)
@@ -108,7 +103,6 @@ struct MyOrdersView: View {
         .onAppear {
             if !orderViewModel.hasLoadedInitially {
                 orderViewModel.hasLoadedInitially = true
-                // Use unstructured task that won't be cancelled
                 Task.detached { @MainActor in
                     guard let token = authViewModel.authToken else {
                         print("❌ No auth token available")
@@ -153,22 +147,19 @@ struct MyOrdersView: View {
     }
     
     private func reorderItems(from order: Order) {
-        // Clear existing cart or add to existing items
         var addedCount = 0
         
         for item in order.items {
-            // Create a MenuItem from OrderLineItem
             let menuItem = MenuItem(
                 id: item.menuItemId,
                 name: item.name,
                 image: nil,
                 price: item.price,
-                availableQuantity: 999, // Assume available
+                availableQuantity: 999,
                 createdAt: "",
                 updatedAt: ""
             )
             
-            // Add the quantity from the order
             for _ in 0..<item.quantity {
                 cart.addItem(menuItem)
                 addedCount += 1
@@ -213,13 +204,10 @@ struct MyOrdersView: View {
                 token: token
             ) {
                 if verifiedOrder.paymentStatus == .success {
-                    // Refresh orders to show updated status
                     Task { await fetchOrders() }
                     
-                    // Show detail view
                     selectedOrder = verifiedOrder
                     
-                    // Clear state
                     isProcessing = false
                     processingOrderId = nil
                 } else {
@@ -263,7 +251,6 @@ struct UserOrderCard: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Header: Order ID + Status Badge
             HStack {
                 Text(order.orderId)
                     .font(.custom("Urbanist-Bold", size: 16))
@@ -271,21 +258,38 @@ struct UserOrderCard: View {
                 
                 Spacer()
                 
-                StatusBadge(status: order.status)
+                if order.isRefunded {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 16))
+                            .foregroundStyle(Color(hex: "1976D2"))
+                        
+                        Text("Refunded")
+                            .font(.custom("Urbanist-Bold", size: 14))
+                            .foregroundStyle(Color(hex: "1976D2"))
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color(hex: "E3F2FD"))
+                    .cornerRadius(100)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 100)
+                            .stroke(Color(hex: "1976D2"), lineWidth: 1.5)
+                    )
+                } else {
+                    StatusBadge(status: order.status)
+                }
             }
             
-            // Timestamp
             Text(formatDate(order.createdAt))
                 .font(.custom("Urbanist-Medium", size: 14))
                 .foregroundStyle(Color(hex: "6B7280"))
             
-            // Items count
             Text("\(order.items.count) item\(order.items.count == 1 ? "" : "s")")
                 .font(.custom("Urbanist-Regular", size: 14))
                 .foregroundStyle(Color(hex: "6B7280"))
                 .padding(.top, 4)
             
-            // Item list (first 2 items)
             ForEach(order.items.prefix(2)) { item in
                 Text("\(item.name) x\(item.quantity)")
                     .font(.custom("Urbanist-Regular", size: 14))
@@ -298,13 +302,11 @@ struct UserOrderCard: View {
                     .foregroundStyle(Color(hex: "6B7280"))
             }
             
-            // Separator before Total
             Rectangle()
                 .fill(Color(hex: "E5E7EB"))
                 .frame(height: 1)
                 .padding(.top, 8)
             
-            // Total
             HStack {
                 Text("Total")
                     .font(.custom("Urbanist-Medium", size: 14))
@@ -318,9 +320,7 @@ struct UserOrderCard: View {
             }
             .padding(.top, 8)
             
-            // Action Buttons
             HStack(spacing: 12) {
-                // View Details Button
                 Button(action: onViewDetails) {
                     Text("View Details")
                         .font(.custom("Urbanist-Bold", size: 14))
@@ -336,7 +336,6 @@ struct UserOrderCard: View {
                 }
                 .buttonStyle(.plain)
                 
-                // Pay Now button for pending orders, Reorder for others
                 if order.status == .pending {
                     Button(action: { onPayNow(order) }) {
                         HStack(spacing: 6) {
@@ -392,7 +391,6 @@ struct UserOrderCard: View {
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         
         guard let date = formatter.date(from: dateString) else {
-            // Fallback: try without fractional seconds
             formatter.formatOptions = [.withInternetDateTime]
             guard let date = formatter.date(from: dateString) else {
                 return dateString
@@ -487,7 +485,6 @@ struct EmptyOrdersView: View {
             }
             
             Button {
-                // Return to home/menu
                 NotificationCenter.default.post(name: NSNotification.Name("SwitchToHome"), object: nil)
             } label: {
                 Text("Start Ordering")

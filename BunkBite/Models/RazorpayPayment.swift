@@ -7,23 +7,20 @@
 
 import Foundation
 
-// MARK: - Razorpay Payment Initiation Response (Standard Checkout)
 struct RazorpayPaymentInitiation: Codable {
     let razorpayOrderId: String
     let razorpayKeyId: String
-    let amount: Int  // in paise (₹1 = 100 paise)
+    let amount: Int
     let currency: String
-    let orderId: String  // Internal order ID
+    let orderId: String
 }
 
-// MARK: - Razorpay Verification Request (Standard Checkout)
 struct RazorpayVerificationRequest: Codable {
     let razorpayOrderId: String
     let razorpayPaymentId: String
     let razorpaySignature: String
 }
 
-// MARK: - Razorpay Payment Response (from JavaScript)
 struct RazorpayPaymentResponse {
     let razorpayOrderId: String
     let razorpayPaymentId: String

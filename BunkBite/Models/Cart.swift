@@ -40,7 +40,6 @@ class Cart: ObservableObject {
     }
     
     init() {
-        // Listen for logout notification to clear cart
         NotificationCenter.default.addObserver(
             forName: NSNotification.Name("ClearCart"),
             object: nil,

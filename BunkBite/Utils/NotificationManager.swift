@@ -34,7 +34,6 @@ class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.body = "Your order #\(orderId.suffix(6)) at \(canteenName) has been confirmed. You can pick it up when it's ready!"
         content.sound = .default
         
-        // Trigger immediately (time interval must be > 0)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
         let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
         
@@ -47,9 +46,6 @@ class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         }
     }
     
-    // MARK: - UNUserNotificationCenterDelegate
-    
-    // Allow notification to show even when app is in foreground
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound, .list])
     }

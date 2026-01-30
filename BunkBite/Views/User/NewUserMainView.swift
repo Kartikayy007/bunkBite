@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct NewUserMainView: View {
@@ -18,8 +17,6 @@ struct NewUserMainView: View {
         ZStack(alignment: .bottom) {
             Color.white.ignoresSafeArea()
             
-            // Main Content Area
-            // Switch between different tabs
             switch selectedTab {
             case .menu:
                 HomeView(
@@ -40,9 +37,8 @@ struct NewUserMainView: View {
                 )
             }
             
-            // Floating Tab Bar
             CustomFloatingTabBar(selectedTab: $selectedTab)
-                .padding(.bottom, 14) // Pixel perfect 14px from bottom
+                .padding(.bottom, 14)
         }
         .ignoresSafeArea(.all, edges: .bottom)
         .ignoresSafeArea(.keyboard) 
@@ -52,7 +48,6 @@ struct NewUserMainView: View {
         .onAppear {
             authViewModel.checkExistingAuth()
             
-            // Listen for tab switch notifications
             NotificationCenter.default.addObserver(
                 forName: NSNotification.Name("SwitchToOrders"),
                 object: nil,
@@ -69,7 +64,6 @@ struct NewUserMainView: View {
                 selectedTab = .menu
             }
             
-            // Fetch orders after successful login
             NotificationCenter.default.addObserver(
                 forName: NSNotification.Name("UserDidLogin"),
                 object: nil,
@@ -83,7 +77,6 @@ struct NewUserMainView: View {
                 }
             }
             
-            // Refresh orders after order placement
             NotificationCenter.default.addObserver(
                 forName: NSNotification.Name("RefreshOrders"),
                 object: nil,
@@ -96,17 +89,14 @@ struct NewUserMainView: View {
                 }
             }
             
-            // Clear all data on logout
             NotificationCenter.default.addObserver(
                 forName: NSNotification.Name("UserDidLogout"),
                 object: nil,
                 queue: .main
             ) { _ in
-                // Clear orders
                 orderViewModel.orders = []
                 orderViewModel.hasLoadedInitially = false
                 
-                // Clear cart
                 cart.clear()
             }
         }

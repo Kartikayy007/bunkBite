@@ -19,12 +19,10 @@ class OrderViewModel: ObservableObject {
     
     private let apiService = APIService.shared
     
-    // MARK: - Create Order
     func createOrder(canteenId: String, cart: Cart, token: String) async -> Order? {
         isLoading = true
         errorMessage = nil
         
-        // Convert cart items to CreateOrderItem
         let orderItems = cart.items.map { cartItem in
             CreateOrderItem(
                 menuItemId: cartItem.menuItem.id,
@@ -41,7 +39,7 @@ class OrderViewModel: ObservableObject {
                 token: token
             )
             currentOrder = order
-            orders.insert(order, at: 0) // Add to beginning of list
+            orders.insert(order, at: 0)
             print("✅ Order created successfully: \(order.orderId)")
             isLoading = false
             return order
@@ -57,9 +55,7 @@ class OrderViewModel: ObservableObject {
         }
     }
     
-    // MARK: - Fetch Orders
     func fetchMyOrders(status: String? = nil, token: String) async {
-        // Prevent multiple simultaneous requests
         guard !isLoading else {
             print("⚠️ Already loading orders, skipping duplicate request")
             return
@@ -98,10 +94,7 @@ class OrderViewModel: ObservableObject {
     }
 
     func fetchOrder(orderId: String, internalId: String, token: String) async -> Order? {
-        // 1. Check if we already have this order in our list (Cache)
         if let existing = orders.first(where: { $0.id == internalId }) {
-            // If it has a QR code or full details, return it immediately for speed
-            // Still refresh in background to get latest status
             Task {
                 do {
                     let updated = try await apiService.getOrderById(id: internalId, token: token)
@@ -117,10 +110,8 @@ class OrderViewModel: ObservableObject {
             return existing
         }
         
-        // 2. Not in list, fetch from API
         do {
             let order = try await apiService.getOrderById(id: internalId, token: token)
-            // Add to list for future caching
             if !orders.contains(where: { $0.id == order.id }) {
                 orders.append(order)
             }
@@ -131,7 +122,6 @@ class OrderViewModel: ObservableObject {
         }
     }
     
-    // MARK: - Payment
     func initiatePayment(orderId: String, token: String) async -> RazorpayPaymentInitiation? {
         isLoading = true
         errorMessage = nil
@@ -162,7 +152,6 @@ class OrderViewModel: ObservableObject {
             )
             currentOrder = order
             
-            // Update order in list if it exists
             if let index = orders.firstIndex(where: { $0.id == order.id }) {
                 orders[index] = order
             }
@@ -178,7 +167,6 @@ class OrderViewModel: ObservableObject {
         }
     }
     
-    // MARK: - Helper Methods
     func clearCurrentOrder() {
         currentOrder = nil
     }

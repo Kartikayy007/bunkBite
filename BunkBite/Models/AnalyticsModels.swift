@@ -7,8 +7,6 @@
 
 import Foundation
 
-// MARK: - Analytics Types
-
 enum AnalyticsPeriod: String, CaseIterable {
     case day = "day"
     case week = "week"
@@ -23,8 +21,6 @@ enum AnalyticsPeriod: String, CaseIterable {
     }
 }
 
-// MARK: - API Response Models
-
 struct AnalyticsSummary: Codable {
     let summary: SummaryMetrics
     let ordersByStatus: OrderStatusBreakdown
@@ -36,7 +32,6 @@ struct AnalyticsSummary: Codable {
         case topItems = "topSellingItems"
     }
     
-    // Flattened properties for easier access in View
     var totalEarnings: Double { summary.totalEarnings }
     var totalOrders: Int { summary.totalOrders }
     var averageOrderValue: Double { summary.averageOrderValue }
@@ -73,7 +68,6 @@ struct TopItem: Codable, Identifiable {
         quantity = try container.decode(Int.self, forKey: .quantity)
         revenue = try container.decode(Double.self, forKey: .revenue)
         
-        // Handle missing _id by generating a UUID or using name
         if let decodedId = try? container.decode(String.self, forKey: .id) {
             id = decodedId
         } else {
@@ -86,7 +80,6 @@ struct EarningsData: Codable {
     let breakdown: [DailyEarning]
     let total: EarningsTotal
     
-    // Flatten for ViewModel compatibility
     var dailyEarnings: [DailyEarning] { breakdown }
     var totalEarnings: Double { total.earnings }
 }
@@ -97,11 +90,10 @@ struct EarningsTotal: Codable {
 }
 
 struct DailyEarning: Codable, Identifiable {
-    let date: String // Format: YYYY-MM-DD
+    let date: String
     let earnings: Double
     let orders: Int
     
-    // Maintain compatibility with ViewModel which might expect 'amount'
     var amount: Double { earnings }
     
     var id: String { date }

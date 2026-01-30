@@ -15,7 +15,6 @@ class CanteenViewModel: ObservableObject {
     @Published var selectedCanteen: Canteen? {
         didSet {
             saveSelectedCanteen()
-            // Notify observers that the selected canteen has changed
             if let canteen = selectedCanteen {
                 NotificationCenter.default.post(name: .canteenDidChange, object: nil, userInfo: ["canteen": canteen])
             }
@@ -152,9 +151,7 @@ class CanteenViewModel: ObservableObject {
 
     func refreshSelectedCanteen() async {
         guard let currentId = selectedCanteen?.id else { return }
-        // Don't set global isLoading to avoid full screen spinner on pull-to-refresh
         do {
-            // Using getAllCanteens (public) to ensure we get status even without token
             let allCanteens = try await apiService.getAllCanteens()
             if let updated = allCanteens.first(where: { $0.id == currentId }) {
                 selectedCanteen = updated

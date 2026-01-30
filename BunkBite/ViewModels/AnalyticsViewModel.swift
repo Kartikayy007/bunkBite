@@ -15,7 +15,6 @@ class AnalyticsViewModel: ObservableObject {
     @Published var earningsData: EarningsData?
     @Published var selectedPeriod: AnalyticsPeriod = .day {
         didSet {
-            // Reload data when period changes
             Task {
                 await loadData()
             }
@@ -56,9 +55,8 @@ class AnalyticsViewModel: ObservableObject {
         isLoading = false
     }
     
-    // Computes max value for chart scaling
     var maxEarnings: Double {
         guard let data = earningsData?.dailyEarnings, !data.isEmpty else { return 100 }
-        return (data.map { $0.amount }.max() ?? 100) * 1.2 // Add 20% buffer
+        return (data.map { $0.amount }.max() ?? 100) * 1.2
     }
 }

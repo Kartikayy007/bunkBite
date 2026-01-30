@@ -16,16 +16,13 @@ class APIService {
         request.httpMethod = method
         request.setValue(contentType, forHTTPHeaderField: "Content-Type")
 
-        // Only add auth header if token is provided and not the guest token
         if let token = token, token != "guest_token" {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
-        // If guest_token, skip auth header (public endpoint)
 
         return request
     }
 
-    // MARK: - Authentication
     func sendOTP(email: String) async throws -> APIResponse<String> {
         let url = URL(string: "\(Constants.baseURL)/api/v1/auth/email/send-otp")!
         var request = createRequest(url: url, method: "POST")
@@ -60,18 +57,16 @@ class APIService {
         let responseString = String(data: data, encoding: .utf8) ?? ""
         print("Raw Response Data: \(responseString)")
         
-        // CHECK FOR HTML (Likely 404 or 500)
         if responseString.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<") {
             print("❌ Server returned HTML. Probable cause: Endpoint not found (404) on this URL.")
             print("Verify if '\(url.absoluteString)' is the correct deployed address.")
             throw APIError.invalidResponse
         }
         
-        // Use JSONSerialization for flexibility
         do {
             if let json = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
                 if let success = json["success"] as? Bool, success {
-                    return // Success!
+                    return
                 } else {
                     let message = json["message"] as? String ?? "Unknown error"
                     print("❌ API returned success=false: \(message)")
@@ -84,7 +79,6 @@ class APIService {
         }
     }
 
-    // MARK: - Canteen APIs
     func getAllCanteens() async throws -> [Canteen] {
         let url = URL(string: "\(Constants.baseURL)/api/v1/canteens")!
         let request = createRequest(url: url, method: "GET")
@@ -155,7 +149,6 @@ class APIService {
         let body = CreateCanteenRequest(name: name, place: place, ownerId: ownerId)
         request.httpBody = try JSONEncoder().encode(body)
 
-        // Debug logging
         print("🚀 Creating Canteen...")
         print("URL: \(url.absoluteString)")
         print("OwnerID: \(ownerId)")
@@ -199,7 +192,6 @@ class APIService {
         _ = try JSONDecoder().decode(APIResponse<EmptyData>.self, from: data)
     }
 
-    // MARK: - Menu APIs
     func getMenu(canteenId: String) async throws -> [MenuItem] {
         let url = URL(string: "\(Constants.baseURL)/api/v1/menu/canteen/\(canteenId)")!
         let request = createRequest(url: url, method: "GET")
@@ -288,11 +280,6 @@ class APIService {
         _ = try JSONDecoder().decode(APIResponse<EmptyData>.self, from: data)
     }
 
-
-
-    // MARK: - Order APIs
-    
-    // Get orders for a specific canteen (Owner)
     func getCanteenOrders(canteenId: String, status: String? = nil, token: String) async throws -> [Order] {
         var urlString = "\(Constants.baseURL)/api/v1/orders/canteen/\(canteenId)"
         if let status = status {
@@ -313,7 +300,6 @@ class APIService {
             print("Response Status: \(httpResponse.statusCode)")
         }
         
-        // Log raw response for debugging
         if let responseString = String(data: data, encoding: .utf8) {
             print("📦 Raw Response:")
             print(responseString)
@@ -347,7 +333,6 @@ class APIService {
         }
     }
     
-    // Update order status (Owner)
     func updateOrderStatus(orderId: String, status: String, token: String) async throws -> Order {
         let url = URL(string: "\(Constants.baseURL)/api/v1/orders/\(orderId)/status")!
         var request = createRequest(url: url, method: "PATCH", token: token)
@@ -389,14 +374,12 @@ class APIService {
         print("Canteen ID: \(canteenId)")
         print("Items Count: \(items.count)")
         
-        // Print request body
         if let requestBody = request.httpBody,
            let requestString = String(data: requestBody, encoding: .utf8) {
             print("Request Body:")
             print(requestString)
         }
         
-        // Print items details
         for (index, item) in items.enumerated() {
             print("  Item \(index + 1): menuItemId=\(item.menuItemId), quantity=\(item.quantity)")
         }
@@ -440,7 +423,6 @@ class APIService {
         
         print("Response Status: \(httpResponse.statusCode)")
         
-        // Check for non-200 status codes
         guard (200...299).contains(httpResponse.statusCode) else {
             if let responseString = String(data: data, encoding: .utf8) {
                 print("❌ Error Response: \(responseString.prefix(500))")
@@ -448,7 +430,6 @@ class APIService {
             throw NSError(domain: "APIService", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: "HTTP \(httpResponse.statusCode)"])
         }
         
-        // Check content type
         if let contentType = httpResponse.value(forHTTPHeaderField: "Content-Type"),
            !contentType.contains("application/json") {
             if let responseString = String(data: data, encoding: .utf8) {
@@ -565,9 +546,6 @@ class APIService {
         return order
     }
 
-
-    // MARK: - Scan-to-Pickup Endpoints
-    
     func verifyQR(qrData: String, token: String) async throws -> Order {
         let url = URL(string: "\(Constants.baseURL)/api/v1/orders/verify-qr")!
         var request = createRequest(url: url, method: "POST", token: token)
@@ -618,15 +596,12 @@ class APIService {
         
         let apiResponse = try JSONDecoder().decode(APIResponse<Order>.self, from: data)
         guard let order = apiResponse.data else {
-            // Need to create a new error case for errors from backend
             throw APIError.invalidResponse 
         }
         
         print("✅ Pickup Completed: Order \(order.orderId)")
         return order
     }
-    
-    // MARK: - Analytics APIs
     
     func getAnalytics(canteenId: String, period: String, token: String) async throws -> AnalyticsSummary {
         let url = URL(string: "\(Constants.baseURL)/api/v1/analytics/canteen/\(canteenId)?period=\(period)")!
@@ -664,7 +639,6 @@ class APIService {
         }
         
         if let responseString = String(data: data, encoding: .utf8) {
-            // Check for HTML response (often indicates 404 page)
             if responseString.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<!DOCTYPE html>") {
                 print("❌ Received HTML response (likely 404 Page Not Found)")
             } else {
@@ -676,8 +650,6 @@ class APIService {
         guard let earnings = apiResponse.data else { throw APIError.invalidResponse }
         return earnings
     }
-    
-    // MARK: - Canteen Management
     
     func updateCanteen(canteenId: String, data: [String: Any], token: String) async throws -> Canteen {
         let url = URL(string: "\(Constants.baseURL)/api/v1/canteens?id=\(canteenId)")!
@@ -716,7 +688,6 @@ class APIService {
         return canteen
     }
     
-    // MARK: - Version Check
     func getMinimumVersion() async throws -> String {
         let url = URL(string: "\(Constants.baseURL)/api/v1/app/version")!
         let request = createRequest(url: url, method: "GET")
@@ -755,4 +726,3 @@ enum APIError: Error {
     }
     
 }
-

@@ -13,7 +13,6 @@ extension DateFormatter {
         inputFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         
         guard let date = inputFormatter.date(from: dateString) else {
-            // Fallback for strings without fractional seconds
             let fallbackFormatter = ISO8601DateFormatter()
             guard let fallbackDate = fallbackFormatter.date(from: dateString) else {
                 return dateString
@@ -26,7 +25,6 @@ extension DateFormatter {
     
     private static func prettyPrint(_ date: Date) -> String {
         let formatter = DateFormatter()
-        // Format: "30 Dec, 02:53 AM"
         formatter.dateFormat = "d MMM, hh:mm a"
         return formatter.string(from: date)
     }

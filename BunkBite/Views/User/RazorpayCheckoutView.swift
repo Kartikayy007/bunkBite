@@ -22,7 +22,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
         let configuration = WKWebViewConfiguration()
         let userContentController = WKUserContentController()
         
-        // Add message handlers for payment callbacks
         userContentController.add(context.coordinator, name: "paymentSuccess")
         userContentController.add(context.coordinator, name: "paymentFailure")
         userContentController.add(context.coordinator, name: "paymentDismiss")
@@ -32,7 +31,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         
-        // Load HTML only once during creation
         let html = generateRazorpayHTML()
         webView.loadHTMLString(html, baseURL: nil)
         context.coordinator.hasLoaded = true
@@ -41,7 +39,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
     }
     
     func updateUIView(_ webView: WKWebView, context: Context) {
-        // Don't reload if already loaded - prevents reload on app resume
         if !context.coordinator.hasLoaded {
             let html = generateRazorpayHTML()
             webView.loadHTMLString(html, baseURL: nil)
@@ -103,7 +100,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
                         color: "#667eea"
                     },
                     handler: function (response) {
-                        // Payment successful
                         window.webkit.messageHandlers.paymentSuccess.postMessage({
                             razorpay_order_id: response.razorpay_order_id,
                             razorpay_payment_id: response.razorpay_payment_id,
@@ -112,7 +108,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
                     },
                     modal: {
                         ondismiss: function() {
-                            // User closed the payment modal
                             window.webkit.messageHandlers.paymentDismiss.postMessage({});
                         }
                     }
@@ -121,14 +116,12 @@ struct RazorpayCheckoutView: UIViewRepresentable {
                 var rzp = new Razorpay(options);
                 
                 rzp.on('payment.failed', function (response){
-                    // Payment failed
                     window.webkit.messageHandlers.paymentFailure.postMessage({
                         error: response.error.description,
                         code: response.error.code
                     });
                 });
                 
-                // Auto-open checkout
                 setTimeout(function() {
                     rzp.open();
                 }, 500);
@@ -187,7 +180,6 @@ struct RazorpayCheckoutView: UIViewRepresentable {
             if let url = navigationAction.request.url {
                 let urlString = url.absoluteString
                 
-                // Intercept UPI and other payment-related deep links
                 if urlString.hasPrefix("upi://") || 
                    urlString.hasPrefix("phonepe://") || 
                    urlString.hasPrefix("paytmmp://") || 

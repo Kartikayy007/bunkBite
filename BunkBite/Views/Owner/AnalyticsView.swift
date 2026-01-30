@@ -19,7 +19,6 @@ struct AnalyticsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                // Period Selector
                 Picker("Period", selection: $viewModel.selectedPeriod) {
                     ForEach(AnalyticsPeriod.allCases, id: \.self) { period in
                         Text(period.title).tag(period)
@@ -42,7 +41,6 @@ struct AnalyticsView: View {
                         }
                     }
                 } else if let summary = viewModel.summary {
-                    // Key Metrics Grid
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
                         MetricCard(
                             title: "Total Revenue",
@@ -74,7 +72,6 @@ struct AnalyticsView: View {
                     }
                     .padding(.horizontal)
                     
-                    // Earnings Chart
                     if let earnings = viewModel.earningsData, !earnings.dailyEarnings.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Earnings Trend")
@@ -99,7 +96,6 @@ struct AnalyticsView: View {
                         }
                     }
                     
-                    // Top Items List
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Top Selling Items")
                             .font(.headline)

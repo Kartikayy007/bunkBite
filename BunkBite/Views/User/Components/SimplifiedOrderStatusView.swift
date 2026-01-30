@@ -5,10 +5,8 @@ struct SimplifiedOrderStatusView: View {
     
     var body: some View {
         VStack(spacing: 24) {
-            // Status Icon & Animation
             Group {
                 if order.status == .completed {
-                    // Completed State
                     VStack(spacing: 12) {
                         Image(systemName: "checkmark.seal.fill")
                             .font(.system(size: 64))
@@ -20,7 +18,6 @@ struct SimplifiedOrderStatusView: View {
                             .foregroundStyle(.green)
                     }
                 } else if order.status == .ready {
-                    // Ready for Pickup
                     VStack(spacing: 12) {
                         Image(systemName: "takeoutbag.and.cup.and.straw.fill")
                             .font(.system(size: 64))
@@ -36,20 +33,24 @@ struct SimplifiedOrderStatusView: View {
                             .foregroundStyle(.gray)
                     }
                 } else if order.status == .cancelled {
-                    // Cancelled State
                     VStack(spacing: 12) {
-                        Image(systemName: "xmark.circle.fill")
+                        Image(systemName: order.isRefunded ? "arrow.uturn.backward.circle.fill" : "xmark.circle.fill")
                             .font(.system(size: 64))
-                            .foregroundStyle(.red)
+                            .foregroundStyle(order.isRefunded ? .blue : .red)
                         
-                        Text("Order Cancelled")
+                        Text(order.isRefunded ? "Refunded ✓" : "Order Cancelled")
                             .font(.urbanist(size: 20, weight: .bold))
-                            .foregroundStyle(.red)
-                            
-
+                            .foregroundStyle(order.isRefunded ? .blue : .red)
+                        
+                        if order.isRefunded {
+                            Text("Refund will reflect in 2-3 business days")
+                                .font(.urbanist(size: 14, weight: .medium))
+                                .foregroundStyle(.gray)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 20)
+                        }
                     }
                 } else {
-                    // Cooking / Preparing (Default for Paid)
                     VStack(spacing: 16) {
                         CookingAnimationView()
                             .frame(height: 80)

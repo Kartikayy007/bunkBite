@@ -18,14 +18,7 @@ class MotionManager: ObservableObject {
                 guard let data = data else { return }
                 
                 DispatchQueue.main.async {
-                    // Calculate rotation based on gravity (accelerometer)
-                    // We only care about rotation around the Z axis (roll) for the 2D hanging effect
-                    // Inverted sign to fix direction: transform gravity x to rotation z
-                    // Increased multiplier for better range
                     
-                    // Use a "heavy" spring animation for inertia
-                    // response: 1.5 (slow/heavy)
-                    // damping: 0.15 (lots of oscillation/bouncy)
                     withAnimation(.spring(response: 1.5, dampingFraction: 0.15)) {
                         self?.roll = -(data.gravity.x * 80) 
                     }
@@ -44,11 +37,10 @@ struct HangingBannerView: View {
     let subMessage: String
     
     @StateObject private var motion = MotionManager()
-    @State private var offset: CGFloat = -200 // Start above screen
+    @State private var offset: CGFloat = -200
     
     var body: some View {
         VStack(spacing: 0) {
-            // Strings
             HStack(spacing: 120) {
                 Rectangle()
                     .fill(Color.gray.opacity(0.8))
@@ -60,9 +52,7 @@ struct HangingBannerView: View {
             }
             .frame(height: 60)
             
-            // Sign Board
             ZStack {
-                // Board Texture
                 RoundedRectangle(cornerRadius: 12)
                     .fill(
                         LinearGradient(
@@ -78,7 +68,6 @@ struct HangingBannerView: View {
                             .stroke(Color.white.opacity(0.3), lineWidth: 2)
                     )
                 
-                // Text Content
                 VStack(spacing: 4) {
                     Text("CLOSED")
                         .font(.system(size: 32, weight: .black, design: .rounded))
@@ -98,7 +87,6 @@ struct HangingBannerView: View {
                     }
                 }
                 
-                // Nail Heads
                 HStack(spacing: 120) {
                     Circle()
                         .fill(Color.black.opacity(0.2))
@@ -111,16 +99,12 @@ struct HangingBannerView: View {
                 .offset(y: -40)
             }
         }
-        // Physics-like swinging animation based on Gyro/Gravity
         .rotationEffect(.degrees(motion.roll), anchor: .top)
         .offset(y: offset)
         .onAppear {
-            // Drop down animation
             withAnimation(.spring(response: 0.6, dampingFraction: 0.7)) {
                 offset = 0
             }
         }
     }
 }
-
-

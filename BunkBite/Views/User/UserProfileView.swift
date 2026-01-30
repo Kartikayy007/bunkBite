@@ -12,14 +12,12 @@ struct UserProfileView: View {
     @ObservedObject var orderViewModel: OrderViewModel
     @Binding var showLoginSheet: Bool
     
-    // Environment
     @EnvironmentObject var cart: Cart
     @EnvironmentObject var canteenViewModel: CanteenViewModel
 
-    // State
     @State private var showOrdersSheet = false
     @State private var showDeleteAlert = false
-    @State private var showLogoutAlert = false // Not used per se, direct action in new design or alert
+    @State private var showLogoutAlert = false
     
     var body: some View {
         NavigationStack {
@@ -43,15 +41,14 @@ struct UserProfileView: View {
                             }
                             .background(Color.white)
                             
-                            // User Info Card
                             HStack(spacing: 16) {
                                 Circle()
-                                    .fill(Color(hex: "E0FDE8")) // Very light green
+                                    .fill(Color(hex: "E0FDE8"))
                                     .frame(width: 80, height: 80)
                                     .overlay(
                                         Image(systemName: "person")
                                             .font(.system(size: 32, weight: .medium))
-                                            .foregroundStyle(Color(hex: "22C55E")) // Green icon
+                                            .foregroundStyle(Color(hex: "22C55E"))
                                     )
                                 
                                 VStack(alignment: .leading, spacing: 4) {
@@ -74,7 +71,6 @@ struct UserProfileView: View {
                                     .stroke(Color(hex: "E5E7EB"), lineWidth: 1.0)
                             )
                             
-                            // Menu Group 1
                             VStack(spacing: 0) {
                                 NavigationLink(destination: MyOrdersView(orderViewModel: orderViewModel).navigationBarBackButtonHidden(false)) {
                                     ProfileOptionRow(icon: "cube.box", text: "My Orders")
@@ -108,7 +104,6 @@ struct UserProfileView: View {
                                     .stroke(Color(hex: "E5E7EB"), lineWidth: 1.0)
                             )
                             
-                            // Menu Group 2 (Danger Zone)
                             VStack(spacing: 0) {
                                 Button {
                                     showDeleteAlert = true
@@ -170,7 +165,6 @@ struct UserProfileView: View {
                     }
 
                 } else {
-                     // Login Prompt
                      VStack(spacing: 20) {
                          VStack(alignment: .leading, spacing: 12) {
                              Text("Profile")
@@ -227,7 +221,6 @@ struct UserProfileView: View {
     }
 }
 
-// Helper Row
 struct ProfileOptionRow: View {
     let icon: String
     let text: String
@@ -236,7 +229,7 @@ struct ProfileOptionRow: View {
         HStack(spacing: 16) {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundStyle(.black) // Standard color
+                .foregroundStyle(.black)
             
             Text(text)
                 .font(.custom("Urbanist-Medium", size: 16))
@@ -259,7 +252,6 @@ struct ProfileDetailRow: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            // Icon
             Circle()
                 .fill(Constants.primaryColor.opacity(0.1))
                 .frame(width: 40, height: 40)
@@ -269,7 +261,6 @@ struct ProfileDetailRow: View {
                         .foregroundColor(Constants.primaryColor)
                 )
 
-            // Label & Value
             VStack(alignment: .leading, spacing: 4) {
                 Text(label)
                     .font(.urbanist(size: 13, weight: .medium))
@@ -296,15 +287,12 @@ struct DeleteAccountSheet: View {
     
     var body: some View {
         VStack(spacing: 24) {
-            // Detached Header
             
-            // Warning Icon
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 50))
                 .foregroundStyle(.red)
                 .padding(.top, 10)
             
-            // Warning Text
             VStack(spacing: 8) {
                 Text("Delete Account?")
                     .font(.custom("Urbanist-Bold", size: 24))
@@ -316,7 +304,6 @@ struct DeleteAccountSheet: View {
                     .padding(.horizontal, 30)
             }
             
-            // Confirmation Input
             VStack(alignment: .leading, spacing: 10) {
                 Text("Type 'delete' to confirm:")
                     .font(.custom("Urbanist-Bold", size: 14))
@@ -334,7 +321,6 @@ struct DeleteAccountSheet: View {
             
             Spacer()
             
-            // Action Button
             Button {
                 isDeleting = true
                 Task {

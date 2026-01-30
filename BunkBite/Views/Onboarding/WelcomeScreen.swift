@@ -15,7 +15,6 @@ struct WelcomeScreen: View {
             Color.white.ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // BunkBite Title
                 Text("BunkBite")
                     .font(.custom("Urbanist-Bold", size: 28))
                     .foregroundStyle(.black)
@@ -23,7 +22,6 @@ struct WelcomeScreen: View {
                 
                 Spacer()
                 
-                // Food Illustrations
                 Image("get_start")
                     .resizable()
                     .scaledToFill()
@@ -32,7 +30,6 @@ struct WelcomeScreen: View {
                 
                 Spacer()
                 
-                // Heading
                 VStack(spacing: 8) {
                     HStack(spacing: 0) {
                         Text("What are you")
@@ -46,7 +43,6 @@ struct WelcomeScreen: View {
                 }
                 .multilineTextAlignment(.center)
                 
-                // Subheading
                 Text("Quick order from your college canteen")
                     .font(.custom("Urbanist-Regular", size: 16))
                     .foregroundStyle(Color(hex: "6B7280"))
@@ -55,7 +51,6 @@ struct WelcomeScreen: View {
                 
                 Spacer()
                 
-                // Get Started Button
                 Button(action: {
                     hasSeenWelcome = true
                 }) {

@@ -26,7 +26,6 @@ struct ScannedOrderSheet: View {
     
     var body: some View {
         VStack(spacing: 20) {
-            // Header
             VStack {
                 Capsule()
                     .fill(Color.gray.opacity(0.3))
@@ -40,14 +39,12 @@ struct ScannedOrderSheet: View {
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    // Status Badge
                     HStack {
                         Spacer()
                         StatusBadge(status: order.status)
                         Spacer()
                     }
                     
-                    // Order Info
                     VStack(alignment: .leading, spacing: 12) {
                         InfoRow(icon: "number", title: "Order ID", value: order.orderId)
                         InfoRow(icon: "indianrupeesign", title: "Amount", value: "₹\(Int(order.totalAmount))")
@@ -57,7 +54,6 @@ struct ScannedOrderSheet: View {
                     .background(Color.gray.opacity(0.05))
                     .cornerRadius(12)
                     
-                    // Items List
                     VStack(alignment: .leading, spacing: 16) {
                         Text("Items")
                             .font(.headline)
@@ -83,7 +79,6 @@ struct ScannedOrderSheet: View {
                 .padding()
             }
             
-            // Action Button
             Button {
                 Task {
                     await viewModel.completePickup(qrData: qrData, token: token)
@@ -169,5 +164,3 @@ struct InfoRow: View {
         }
     }
 }
-
-

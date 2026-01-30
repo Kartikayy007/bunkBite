@@ -1,9 +1,7 @@
-
 import SwiftUI
 
 struct SearchSheetView: View {
     @Binding var searchText: String
-    // @Binding var isPresented: Bool // Not used, isSearchOpen is enough
     @Binding var isSearchOpen: Bool
     
     var menuItems: [MenuItem]
@@ -11,7 +9,6 @@ struct SearchSheetView: View {
     @ObservedObject var authViewModel: AuthViewModel
     @Binding var showLoginSheet: Bool
     
-    // Recent Searches - Persisted
     @AppStorage("recentSearches") private var recentSearchesData: Data = Data()
     @State private var recentSearches: [String] = []
     
@@ -22,7 +19,6 @@ struct SearchSheetView: View {
     
     var body: some View {
         VStack(spacing: 20) {
-            // Top Row: Back Button
             HStack {
                 Button {
                    withAnimation {
@@ -39,7 +35,6 @@ struct SearchSheetView: View {
             }
             .padding(.horizontal, 8)
             
-            // Search Bar (Active)
             HStack(spacing: 12) {
                 Image(systemName: "magnifyingglass")
                     .font(.title3)
@@ -60,7 +55,6 @@ struct SearchSheetView: View {
             )
             
             if !searchText.isEmpty {
-                // Search Results or Empty State
                 if searchResults.isEmpty {
                     VStack(spacing: 16) {
                         Image(systemName: "magnifyingglass")
@@ -69,7 +63,7 @@ struct SearchSheetView: View {
                         Text("No items found for \"\(searchText)\"")
                             .font(.custom("Urbanist-Bold", size: 18))
                             .foregroundStyle(.gray)
-                        Spacer() // Push content up
+                        Spacer()
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 40)
@@ -90,10 +84,8 @@ struct SearchSheetView: View {
                     .scrollIndicators(.hidden)
                 }
             } else {
-                // Recent and Suggested Searches Scrollable
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
-                        // Recent Searches
                         if !recentSearches.isEmpty {
                             VStack(alignment: .leading, spacing: 16) {
                                 HStack {
@@ -116,13 +108,12 @@ struct SearchSheetView: View {
                             }
                         }
                         
-                        // Suggested Searches
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Suggested for You")
                                 .font(.custom("Urbanist-Bold", size: 16))
                                 .foregroundStyle(.black)
                             
-                            let suggestions = ["Samosa", "Coffee", "Rice"] // Limited to 3
+                            let suggestions = ["Samosa", "Coffee", "Rice"]
                             FlowLayout(items: suggestions) { search in
                                 SearchChip(text: search, icon: "sparkles") {
                                     withAnimation { searchText = search }
@@ -137,7 +128,7 @@ struct SearchSheetView: View {
         .padding(20)
         .padding(.top, 50) 
         .padding(.bottom, 20)
-        .contentShape(Rectangle()) // Ensure the whole area is tappable
+        .contentShape(Rectangle())
         .onTapGesture {
             hideKeyboard()
         }
@@ -149,7 +140,6 @@ struct SearchSheetView: View {
     
     @FocusState private var isFocused: Bool
     
-    // MARK: - Helpers
     private func addToHistory(_ text: String) {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         
@@ -158,7 +148,6 @@ struct SearchSheetView: View {
         }
         recentSearches.insert(text, at: 0)
         
-        // Limit to 10
         if recentSearches.count > 10 {
             recentSearches = Array(recentSearches.prefix(10))
         }
@@ -213,7 +202,6 @@ struct SearchChip: View {
     }
 }
 
-// Simple Flow Layout
 struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.Element: Hashable {
     let items: Data
     let content: (Data.Element) -> Content
@@ -241,7 +229,7 @@ struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.
                         }
                         let result = width
                         if item == self.items.last! {
-                            width = 0 //last item
+                            width = 0
                         } else {
                             width -= d.width
                         }
@@ -250,7 +238,7 @@ struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.
                     .alignmentGuide(.top, computeValue: {d in
                         let result = height
                         if item == self.items.last! {
-                            height = 0 // last item
+                            height = 0
                         }
                         return result
                     })
@@ -269,5 +257,3 @@ struct FlowLayout<Data: RandomAccessCollection, Content: View>: View where Data.
         }
     }
 }
-
-

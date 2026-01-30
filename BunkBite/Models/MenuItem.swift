@@ -22,8 +22,6 @@ struct MenuItem: Codable, Identifiable, Hashable {
     }
 }
 
-
-
 struct Menu: Codable {
     let canteenId: String
     let items: [MenuItem]

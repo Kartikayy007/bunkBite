@@ -29,7 +29,6 @@ struct Canteen: Codable, Identifiable, Hashable {
     let createdAt: String?
     let updatedAt: String?
     
-    // New Fields
     let image: String?
     let category: String?
     let isOpen: Bool
@@ -43,7 +42,6 @@ struct Canteen: Codable, Identifiable, Hashable {
         case image, category, isOpen, isCurrentlyOpen, openingTime, closingTime
     }
     
-    // Custom init for decoding flexibility
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
@@ -53,7 +51,6 @@ struct Canteen: Codable, Identifiable, Hashable {
         createdAt = try? container.decode(String.self, forKey: .createdAt)
         updatedAt = try? container.decode(String.self, forKey: .updatedAt)
         
-        // Handle owner/ownerId
         if let ownerObj = try? container.decode(CanteenOwner.self, forKey: .owner) {
             owner = ownerObj
             ownerId = ownerObj.id
@@ -64,12 +61,10 @@ struct Canteen: Codable, Identifiable, Hashable {
             ownerId = ownerIdString
             owner = nil
         } else {
-            // Fallback for safety, though API should provide one
             ownerId = ""
             owner = nil
         }
         
-        // Handle new fields with defaults
         image = try? container.decode(String.self, forKey: .image)
         category = try? container.decode(String.self, forKey: .category)
         isOpen = try container.decodeIfPresent(Bool.self, forKey: .isOpen) ?? true
@@ -78,7 +73,6 @@ struct Canteen: Codable, Identifiable, Hashable {
         closingTime = try container.decodeIfPresent(String.self, forKey: .closingTime)
     }
     
-    // Manual init
     init(id: String, name: String, place: String, ownerId: String, owner: CanteenOwner? = nil, menu: [MenuItem]? = nil, isOpen: Bool = true, isCurrentlyOpen: Bool? = nil, openingTime: String? = nil, closingTime: String? = nil) {
         self.id = id
         self.name = name
@@ -96,14 +90,11 @@ struct Canteen: Codable, Identifiable, Hashable {
         self.closingTime = closingTime
     }
     
-    // Logic to check if canteen is currently accepting orders
     var isAcceptingOrders: (Bool, String) {
-        // 1. Check Manual Switch
         if !isOpen {
             return (false, "Canteen is currently closed (Manually Closed)")
         }
         
-        // 2. Use Backend-provided availability if available
         if let currentlyOpen = isCurrentlyOpen {
             if currentlyOpen {
                 return (true, "Open")
@@ -113,7 +104,6 @@ struct Canteen: Codable, Identifiable, Hashable {
             }
         }
         
-        // 3. Fallback to client-side logic (Keep as backup for older API responses)
         guard let openStr = openingTime, let closeStr = closingTime else {
             return (true, "Open")
         }
@@ -121,7 +111,7 @@ struct Canteen: Codable, Identifiable, Hashable {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = TimeZone(identifier: "Asia/Kolkata") // Use IST for consistency
+        formatter.timeZone = TimeZone(identifier: "Asia/Kolkata")
         
         let now = Date()
         let calendar = Calendar.current

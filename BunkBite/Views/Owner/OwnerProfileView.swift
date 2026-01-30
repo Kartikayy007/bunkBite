@@ -9,7 +9,7 @@ import SwiftUI
 
 struct OwnerProfileView: View {
     @ObservedObject var authViewModel: AuthViewModel
-    @ObservedObject var canteenViewModel: CanteenViewModel // Added dependency
+    @ObservedObject var canteenViewModel: CanteenViewModel
     @Binding var showLoginSheet: Bool
 
     @State private var showLogoutAlert = false
@@ -44,7 +44,6 @@ struct OwnerProfileView: View {
     private var profileContent: some View {
         List {
             Section {
-// ...
             }
 
             Section {
@@ -63,7 +62,6 @@ struct OwnerProfileView: View {
                         Label("Analytics", systemImage: "chart.bar.fill")
                     }
                 } else {
-                    // Disabled State
                     HStack {
                         Label("Canteen Settings", systemImage: "gear.circle.fill")
                         Spacer()

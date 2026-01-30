@@ -64,7 +64,6 @@ struct OwnerOrdersTab: View {
 
     private func ordersView(for selectedCanteen: Canteen) -> some View {
         VStack(spacing: 0) {
-            // Status Filter Tabs
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(OrderStatusFilter.allCases, id: \.self) { filter in
@@ -86,7 +85,6 @@ struct OwnerOrdersTab: View {
             
             Divider()
             
-            // Orders List
             if ordersViewModel.isLoading && ordersViewModel.orders.isEmpty {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -145,13 +143,11 @@ struct OwnerOrdersTab: View {
         )
         
         if success {
-            // Optionally show success feedback
             print("✅ Order status updated successfully")
         }
     }
 }
 
-// MARK: - Owner Filter Chip
 private struct OwnerFilterChip: View {
     let title: String
     let isSelected: Bool
@@ -170,7 +166,6 @@ private struct OwnerFilterChip: View {
     }
 }
 
-// MARK: - Orders Tab Card
 private struct OrdersTabCard: View {
     let order: Order
     let onStatusUpdate: (String) async -> Void
@@ -179,7 +174,6 @@ private struct OrdersTabCard: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Header with Order ID and Status
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Order #\(order.orderId)")
@@ -190,7 +184,6 @@ private struct OrdersTabCard: View {
                             .font(.urbanist(size: 12, weight: .medium))
                             .foregroundStyle(.secondary)
                         
-                        // Show payment status
                         Label(order.paymentStatus.rawValue.capitalized, systemImage: order.paymentId != nil ? "creditcard.fill" : "banknote.fill")
                             .font(.urbanist(size: 12, weight: .medium))
                             .foregroundStyle(order.paymentStatus == .success ? .green : .secondary)
@@ -199,12 +192,31 @@ private struct OrdersTabCard: View {
                 
                 Spacer()
                 
-                StatusBadge(status: order.status)
+                if order.isRefunded {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 16))
+                            .foregroundStyle(Color(hex: "1976D2"))
+                        
+                        Text("Refunded")
+                            .font(.urbanist(size: 14, weight: .bold))
+                            .foregroundStyle(Color(hex: "1976D2"))
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color(hex: "E3F2FD"))
+                    .cornerRadius(100)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 100)
+                            .stroke(Color(hex: "1976D2"), lineWidth: 1.5)
+                    )
+                } else {
+                    StatusBadge(status: order.status)
+                }
             }
             
             Divider()
             
-            // Items
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(order.items) { item in
                     HStack(alignment: .top) {
@@ -232,7 +244,6 @@ private struct OrdersTabCard: View {
             
             Divider()
             
-            // Footer with Total and Actions
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Total Amount")

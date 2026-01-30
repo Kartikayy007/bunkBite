@@ -12,7 +12,6 @@ struct OrderSuccessView: View {
             
             ScrollView {
                 VStack(spacing: 24) {
-                    // Success Icon
                     Image("success_icon")
                         .resizable()
                         .scaledToFit()
@@ -20,7 +19,6 @@ struct OrderSuccessView: View {
                         .scaleEffect(isAnimating ? 1 : 0.8)
                     .padding(.top, 60)
                     
-                    // Main Text
                     VStack(spacing: 8) {
                         Text("Order Placed Successfully!")
                             .font(.custom("Urbanist-Bold", size: 24))
@@ -31,7 +29,6 @@ struct OrderSuccessView: View {
                             .foregroundStyle(Color(hex: "6B7280"))
                     }
                     
-                    // Order ID
                     VStack(spacing: 8) {
                         Text("Order ID")
                             .font(.custom("Urbanist-Medium", size: 14))
@@ -43,7 +40,6 @@ struct OrderSuccessView: View {
                     }
                     .padding(.top, 8)
                     
-                    // QR Code
                     if let qrCodeString = order.qrCode, let qrImage = decodeBase64ToImage(qrCodeString) {
                         VStack(spacing: 12) {
                             Image(uiImage: qrImage)
@@ -68,7 +64,6 @@ struct OrderSuccessView: View {
                         .padding(.top, 8)
                     }
                     
-                    // Status Card
                     HStack(spacing: 12) {
                         Circle()
                             .fill(Constants.primaryColor)
@@ -95,7 +90,6 @@ struct OrderSuccessView: View {
                     )
                     .padding(.horizontal, 20)
                     
-                    // Order Items
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Order Items")
                             .font(.custom("Urbanist-Bold", size: 18))
@@ -122,7 +116,6 @@ struct OrderSuccessView: View {
                         }
                     }
                     
-                    // Total
                     HStack {
                         Text("Total")
                             .font(.custom("Urbanist-Bold", size: 18))
@@ -137,12 +130,9 @@ struct OrderSuccessView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     
-                    // Action Buttons
                     VStack(spacing: 12) {
-                        // View Order Details Button
                         Button(action: {
                             dismiss()
-                            // Switch to orders tab
                             NotificationCenter.default.post(name: NSNotification.Name("SwitchToOrders"), object: nil)
                         }) {
                             Text("View Order Details")

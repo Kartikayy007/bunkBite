@@ -20,14 +20,12 @@ struct OrderReviewSheet: View {
     @State private var isProcessing = false
     @State private var navigateToDetail = false
     
-    // Blocking Logic State
     @State private var showBlockingAlert = false
     @State private var blockingMessage = ""
     
     var body: some View {
         NavigationStack {
             ZStack {
-                // Background
                 LinearGradient(colors: [Constants.primaryColor.opacity(0.05), .white], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 
                 ScrollView {
@@ -37,6 +35,8 @@ struct OrderReviewSheet: View {
                         orderItemsView
                         
                         priceBreakdownView
+                        
+                        pickupPolicyNotice
                         
                         checkoutButton
                     }
@@ -49,7 +49,6 @@ struct OrderReviewSheet: View {
                     Button("Cancel") { dismiss() }
                 }
             }
-            // Razorpay Presentation
             .fullScreenCover(isPresented: $showPaymentGateway) {
                 if let data = paymentData {
                     RazorpayCheckoutView(
@@ -66,7 +65,6 @@ struct OrderReviewSheet: View {
                     )
                 }
             }
-            // Detail Navigation (Order Success)
             .fullScreenCover(isPresented: $navigateToDetail, onDismiss: {
                 if createdOrder != nil {
                      dismiss()
@@ -76,7 +74,6 @@ struct OrderReviewSheet: View {
                     OrderSuccessView(order: order)
                 }
             }
-            // Alerts
             .alert("Error", isPresented: .constant(orderViewModel.errorMessage != nil)) {
                 Button("OK") { orderViewModel.errorMessage = nil }
             } message: {
@@ -89,8 +86,6 @@ struct OrderReviewSheet: View {
             }
         }
     }
-    
-    // MARK: - Subviews
     
     private var headerView: some View {
         VStack(spacing: 8) {
@@ -154,6 +149,22 @@ struct OrderReviewSheet: View {
         .padding(.horizontal, 20)
     }
     
+    private var pickupPolicyNotice: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "info.circle.fill")
+                .font(.system(size: 14))
+                .foregroundStyle(.gray)
+            
+            Text("Orders must be picked up within 12 hours or will be refunded.")
+                .font(.urbanist(size: 13, weight: .medium))
+                .foregroundStyle(.gray)
+        }
+        .padding(12)
+        .background(Color(hex: "F9FAFB"))
+        .cornerRadius(8)
+        .padding(.horizontal, 20)
+    }
+    
     private var checkoutButton: some View {
         Button {
             startCheckout()
@@ -179,13 +190,10 @@ struct OrderReviewSheet: View {
         }
         .disabled(isProcessing)
         .padding(.horizontal, 20)
-        .padding(.bottom, 20)
+        .padding(.bottom, 40)
     }
     
-    // MARK: - Checkout Logic
-    
     private func startCheckout() {
-        // Check Status First
         let (isAccepting, reason) = canteen.isAcceptingOrders
         if !isAccepting {
             blockingMessage = reason
@@ -197,10 +205,8 @@ struct OrderReviewSheet: View {
         isProcessing = true
         
         Task {
-            // 1. Create Order
             if let order = await orderViewModel.createOrder(canteenId: canteen.id, cart: cart, token: token) {
                 createdOrder = order
-                // 2. Initiate Payment immediately
                 if let payData = await orderViewModel.initiatePayment(orderId: order.orderId, token: token) {
                     paymentData = payData
                     showPaymentGateway = true
@@ -226,16 +232,13 @@ struct OrderReviewSheet: View {
             ) {
                 if verifiedOrder.paymentStatus == .success {
                     createdOrder = verifiedOrder
-                    // 3. Clear Cart and Show Detail
                     cart.clear()
                     
-                    // Trigger Local Notification
                     NotificationManager.shared.sendOrderPlacedNotification(
                         orderId: verifiedOrder.orderId,
                         canteenName: canteen.name
                     )
                     
-                    // Notify other views that order is completed
                     NotificationCenter.default.post(name: NSNotification.Name("OrderCompleted"), object: nil)
                     
                     navigateToDetail = true
@@ -250,7 +253,6 @@ struct OrderReviewSheet: View {
     }
 }
 
-// Helper Row
 struct OrderItemRow: View {
     let item: CartItem
     var body: some View {

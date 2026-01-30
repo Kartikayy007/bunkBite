@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct CustomFloatingTabBar: View {
@@ -13,7 +12,6 @@ struct CustomFloatingTabBar: View {
     
     var body: some View {
         HStack(spacing: 25) {
-            // Menu Tab
             TabBarButton(
                 icon: "fork.knife",
                 text: "Menu",
@@ -21,7 +19,6 @@ struct CustomFloatingTabBar: View {
                 action: { selectedTab = .menu }
             )
             
-            // Orders Tab (was Cart)
             TabBarButton(
                 icon: "bag",
                 text: "Orders",
@@ -29,7 +26,6 @@ struct CustomFloatingTabBar: View {
                 action: { selectedTab = .orders }
             )
             
-            // Profile Tab
             TabBarButton(
                 icon: "person",
                 text: "Profile",

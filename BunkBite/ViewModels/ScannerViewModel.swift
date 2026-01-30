@@ -12,8 +12,8 @@ import UIKit
 
 enum QRVerificationResult {
     case success(Order)
-    case alreadyPickedUp(Order, String) // order and error message
-    case invalidQR(String) // error message
+    case alreadyPickedUp(Order, String)
+    case invalidQR(String)
 }
 
 @MainActor
@@ -57,17 +57,14 @@ class ScannerViewModel: ObservableObject {
             let order = try await apiService.verifyQR(qrData: code, token: token)
             scannedOrder = order
         } catch {
-            // Check if error contains order data (already picked up case)
-            // Check if error contains order data (already picked up case)
             let errorString = error.localizedDescription
             if errorString.contains("already picked up") || errorString.contains("completed") {
                 showAlreadyPickedUp = true
                 alreadyPickedUpMessage = "This order has already been picked up"
-                // Try to extract order from error if available
             } else {
                 scanError = "Invalid or expired QR code"
             }
-            isScanning = true // Resume scanning on error
+            isScanning = true
         }
         
         isLoading = false
@@ -80,14 +77,11 @@ class ScannerViewModel: ObservableObject {
         
         do {
             let order = try await apiService.completePickup(qrData: qrData, token: token)
-            scannedOrder = order // Update with completed order
+            scannedOrder = order
             showPickupSuccess = true
-            // Vibration feedback
             let generator = UINotificationFeedbackGenerator()
             generator.notificationOccurred(.success)
         } catch {
-            // Check if it's an "already picked up" error
-            // Check if it's an "already picked up" error
             let errorString = error.localizedDescription
             if errorString.contains("already picked up") || errorString.contains("completed") {
                 showAlreadyPickedUp = true

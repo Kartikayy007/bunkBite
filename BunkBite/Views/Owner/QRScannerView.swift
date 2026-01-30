@@ -104,7 +104,6 @@ struct CameraPreview: UIViewRepresentable {
         previewLayer.videoGravity = .resizeAspectFill
         view.layer.addSublayer(previewLayer)
         
-        // Store session and layer in context for later use
         context.coordinator.captureSession = captureSession
         context.coordinator.previewLayer = previewLayer
         
@@ -116,7 +115,6 @@ struct CameraPreview: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: UIView, context: Context) {
-        // Update preview layer frame when view size changes
         DispatchQueue.main.async {
             context.coordinator.previewLayer?.frame = uiView.bounds
         }
@@ -140,11 +138,9 @@ struct CameraPreview: UIViewRepresentable {
                 guard let readableObject = metadataObject as? AVMetadataMachineReadableCodeObject,
                       let stringValue = readableObject.stringValue else { return }
                 
-                // Prevent scanning the same code multiple times
                 guard parent.viewModel.isScanning else { return }
                 guard stringValue != parent.viewModel.lastScannedCode else { return }
                 
-                // Haptic feedback
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 
                 print("📱 QR Code Scanned: \(stringValue)")

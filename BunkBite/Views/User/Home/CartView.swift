@@ -1,6 +1,4 @@
-
 import SwiftUI
-
 
 struct CartView: View {
     @ObservedObject var cart: Cart
@@ -42,7 +40,6 @@ struct CartView: View {
                 .background(Color.white)
                 
                 if cart.items.isEmpty {
-                    // Empty State
                     VStack(spacing: 24) {
                         Spacer()
                         
@@ -83,17 +80,14 @@ struct CartView: View {
                         Spacer()
                     }
                 } else {
-                    // Content
                     ScrollView {
                         VStack(spacing: 24) {
-                            // Cart Items
                             VStack(spacing: 16) {
                                 ForEach(cart.items) { item in
                                     CartItemRow(item: item, cart: cart)
                                 }
                             }
                             
-                            // Bill Details
                             VStack(spacing: 16) {
                                 HStack {
                                     Text("Subtotal")
@@ -121,7 +115,20 @@ struct CartView: View {
                             }
                             .padding(.top, 10)
                             
-                            // Checkout Button
+                            HStack(spacing: 8) {
+                                Image(systemName: "info.circle.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundStyle(.gray)
+                                
+                                Text("Orders must be picked up within 12 hours or will be refunded.")
+                                    .font(.custom("Urbanist-Medium", size: 13))
+                                    .foregroundStyle(.gray)
+                            }
+                            .padding(12)
+                            .background(Color(hex: "F9FAFB"))
+                            .cornerRadius(8)
+                            .padding(.top, 16)
+                            
                             let (isCanteenOpen, closedReason) = canteenViewModel.selectedCanteen?.isAcceptingOrders ?? (true, "")
                             
                             VStack(spacing: 12) {
@@ -145,7 +152,6 @@ struct CartView: View {
                                 }
                                 .disabled(isProcessing)
                                 
-                                // Warning when canteen is closed
                                 if !isCanteenOpen {
                                     HStack(spacing: 8) {
                                         Image(systemName: "exclamationmark.triangle.fill")
@@ -160,11 +166,11 @@ struct CartView: View {
                             .padding(.top, 16)
                         }
                         .padding(20)
-                        .padding(.bottom, 80) // Space for TabBar
+                        .padding(.bottom, 80)
                     }
                 }
             }
-            .background(Color(hex: "FFFFFF")) // White background
+            .background(Color(hex: "FFFFFF"))
             .fullScreenCover(item: $razorpayPaymentData) { data in
                 RazorpayCheckoutView(
                     paymentData: data,
@@ -196,7 +202,6 @@ struct CartView: View {
                 Text(errorMessage ?? "Something went wrong")
             }
             .onChange(of: selectedTab) { _, newTab in
-                // Dismiss cart when user switches to a different tab
                 dismiss()
             }
             .sheet(isPresented: $showLoginSheet) {
@@ -222,15 +227,12 @@ struct CartView: View {
                 token: token
             ) {
                 if verifiedOrder.paymentStatus == .success {
-                    // Success!
                     cart.clear()
                     isProcessing = false
                     createdOrder = verifiedOrder
                     
-                    // Refresh orders list
                     NotificationCenter.default.post(name: NSNotification.Name("RefreshOrders"), object: nil)
                     
-                    // Logic to send notification if needed
                     if let canteenName = canteenViewModel.selectedCanteen?.name {
                         NotificationManager.shared.sendOrderPlacedNotification(
                             orderId: verifiedOrder.orderId,
@@ -248,10 +250,8 @@ struct CartView: View {
         }
     }
     
-    // Helper to start payment
     private func initiatePayment() {
         guard let token = authViewModel.authToken else {
-            // Show login prompt if not authenticated
             showLoginSheet = true
             return
         }
@@ -265,12 +265,9 @@ struct CartView: View {
         errorMessage = nil
         
         Task {
-            // 1. Create Order
             if let order = await orderViewModel.createOrder(canteenId: canteenId, cart: cart, token: token) {
-                // 2. Initiate Payment
                 if let payment = await orderViewModel.initiatePayment(orderId: order.orderId, token: token) {
                     self.razorpayPaymentData = payment
-                    // isProcessing will be reset on success/dismiss of sheet
                 } else {
                     self.errorMessage = orderViewModel.errorMessage ?? "Failed to initiate payment"
                     isProcessing = false
@@ -283,7 +280,6 @@ struct CartView: View {
     }
 }
 
-// Extension to make RazorpayPaymentInitiation Identifiable for Sheet
 extension RazorpayPaymentInitiation: Identifiable {
     var id: String { razorpayOrderId }
 }
@@ -294,7 +290,6 @@ struct CartItemRow: View {
     
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
-            // Image
             ZStack {
                  Image("food_placeholder")
                     .resizable()
@@ -312,9 +307,7 @@ struct CartItemRow: View {
             .cornerRadius(12)
             .clipped()
             
-            // Content
             VStack(alignment: .leading, spacing: 4) {
-                // Header Row: Name + Trash
                 HStack(alignment: .top) {
                     Text(item.menuItem.name)
                         .font(.custom("Urbanist-Bold", size: 18))
@@ -335,16 +328,13 @@ struct CartItemRow: View {
                     }
                 }
                 
-                // Price
                 Text("₹\(Int(item.menuItem.price))")
                     .font(.custom("Urbanist-Bold", size: 16))
                     .foregroundStyle(Constants.primaryColor)
                 
                 Spacer()
                 
-                // Low Row: Quantity Controls
                 HStack(spacing: 16) {
-                    // Decrease
                     Button {
                         if item.quantity > 1 {
                              cart.updateQuantity(for: item.menuItem, quantity: item.quantity - 1)
@@ -362,7 +352,6 @@ struct CartItemRow: View {
                         .font(.custom("Urbanist-Bold", size: 18))
                         .frame(minWidth: 20)
                     
-                    // Increase
                     Button {
                         cart.updateQuantity(for: item.menuItem, quantity: item.quantity + 1)
                     } label: {

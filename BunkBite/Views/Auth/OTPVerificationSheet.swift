@@ -19,7 +19,6 @@ struct OTPVerificationSheet: View {
     
     var body: some View {
         VStack(spacing: 24) {
-            // Heading
             VStack(spacing: 8) {
                 Text("Enter OTP")
                     .font(.custom("Urbanist-Bold", size: 24))
@@ -30,7 +29,6 @@ struct OTPVerificationSheet: View {
                     .foregroundStyle(Color(hex: "6B7280"))
             }
             
-            // OTP Input
             VStack(alignment: .leading, spacing: 8) {
                 Text("Enter 6-digit code")
                     .font(.custom("Urbanist-Medium", size: 14))
@@ -49,7 +47,6 @@ struct OTPVerificationSheet: View {
                     }
             }
             
-            // Verify Button
             Button(action: {
                 verifyOTP()
             }) {
@@ -71,7 +68,6 @@ struct OTPVerificationSheet: View {
             .disabled(otp.count != 6 || isLoading)
             .opacity(otp.count != 6 ? 0.5 : 1.0)
             
-            // Resend OTP
             Button(action: {
                 resendOTP()
             }) {
@@ -86,7 +82,6 @@ struct OTPVerificationSheet: View {
             }
             .disabled(isResending)
             
-            // Error message
             if let error = authViewModel.errorMessage {
                 Text(error)
                     .font(.custom("Urbanist-Regular", size: 14))
@@ -108,7 +103,6 @@ struct OTPVerificationSheet: View {
             isLoading = false
             
             if authViewModel.errorMessage == nil {
-                // Success - close both sheets
                 isPresented = false
                 parentIsPresented = false
             }
